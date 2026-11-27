@@ -1,8 +1,8 @@
 # Week 11 — Lab report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Alibyek Molshylykh
+**Group:** Monday 16:00 - 19:00
+**Date:** 28.11.2026
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -13,47 +13,43 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Assistant I built the feature with (tool) | |
-| Its exact model (with its version, or `not displayed`) | |
-| Assistant I reviewed with (tool) | |
-| Its exact model (with its version, or `not displayed`) | |
-| Starting point (`week-10` or `week-08`) | |
-| Baseline commit — the checkpoint of Part 0 | |
-| Where I ran the tests (Bolt terminal / my computer / Codespace) | |
-| Vitest version (the `RUN  v…` line of a run) | |
-
----
+| Assistant I built the feature with (tool) | ChatGPT |
+| Its exact model (with its version, or `not displayed`) | GPT-5.6 Sol |
+| Assistant I reviewed with (tool) | (fill after Task 6) |
+| Its exact model (with its version, or `not displayed`) | (fill after Task 6) |
+| Starting point (`week-10` or `week-08`) | week-10 |
+| Baseline commit — the checkpoint of Part 0 | 98b1a37 |
+| Where I ran the tests (Bolt terminal / my computer / Codespace) | my computer |
+| Vitest version (the `RUN v…` line of a run) | 4.1.12 |
 
 ## 2. Task 1 — the baseline
 
 ### 2.1 The project's commands
 
-Run each command in `week-11/app/` before any change. **Exists:** `yes` or `no`. **Result:**
-`pass`, `fail`, `missing` or `not run`.
-
 | Command | Exists | Result | Note |
 | --- | --- | --- | --- |
-| `npx vitest run` | | | |
-| `npm run build` | | | |
-| `npm run lint` | | | |
+| `npx vitest run` | yes | pass | 28/28 tests passed with Vitest 4.1.12. |
+| `npm run build` | yes | pass | Vite production build completed successfully; 1572 modules transformed. |
+| `npm run lint` | yes | pass | ESLint completed without errors. It printed a warning that TypeScript 5.6.3 is newer than the officially supported range of the installed `@typescript-eslint` parser. |
 
 ### 2.2 The baseline test run
 
-The **real** output of `npx vitest run` in `week-11/app/`, before any change:
-
 ```text
-(paste here)
+RUN  v4.1.12 /Users/molshylykhalibyek/se-practice/week-11/app
+
+✓ src/booking.test.ts (28 tests)
+
+Test Files  1 passed (1)
+Tests       28 passed (28)
 ```
 
 ### 2.3 What I located
 
 | What | Where (file, and the function or component name) |
 | --- | --- |
-| The availability function | |
-| The UI component | |
-| The repository instructions | |
-
----
+| The availability function | `app/src/booking.ts` — `canBook()` |
+| The UI component | `app/src/App.tsx` — `App` |
+| The repository instructions | `app/AGENTS.md` |
 
 ## 3. Task 2 — the feature, defined before the code
 
@@ -61,42 +57,69 @@ The **real** output of `npx vitest run` in `week-11/app/`, before any change:
 
 <!-- The deck's sentence, exactly. -->
 
-### 3.2 The contract
+## 3. Task 2 — the feature, defined before the code
 
-One row per field. **Validation** is what you reject, and how.
+### 3.1 The user story
+
+As a student, I want a short explanation of room availability so I understand the decision.
+
+### 3.2 The contract
 
 | Field | Direction | Type / format | Validation |
 | --- | --- | --- | --- |
-| `roomLabel` | input | | |
-| `start` | input | | |
-| `end` | input | | |
-| `isAvailable` | input | | |
-| `reasonCode` | input | | |
-| `explanation` | output | | |
+| `roomLabel` | input | string, 1–60 characters after trimming | Reject empty text or text longer than 60 characters. |
+| `start` | input | string in `HH:MM` format | Reject malformed or invalid time values. |
+| `end` | input | string in `HH:MM` format | Reject malformed or invalid time values. |
+| `isAvailable` | input | boolean | Must be a boolean produced from the deterministic booking checker. |
+| `reasonCode` | input | `available`, `invalid_time`, `past_time`, `too_long`, `room_blocked`, or `overlap` | Reject any value outside the six fixed reason codes. `available` must agree with `isAvailable=true`; the other codes must agree with `isAvailable=false`. |
+| `explanation` | output | non-empty string, maximum 280 characters and maximum 2 sentences | Reject output that contradicts `isAvailable`, invents details, names a time not present in the request, is empty, too long, or exceeds two sentences. Use the fallback instead. |
 
 ### 3.3 Acceptance criteria and failure behaviour
 
-F1–F5 (README §3.4), then what the student sees in each failure:
+F1 Existing availability and overlap rules remain unchanged.
 
-<!-- Write below this line -->
+F2 The explanation agrees with the deterministic result; no invented booking details.
+
+F3 Empty, malformed or overly long input is rejected.
+
+F4 API timeout, error or unavailable key produces a safe fallback.
+
+F5 A user can distinguish generated explanation from confirmed booking status. The explanation area will contain the word `generated` and will be displayed separately from the deterministic availability status.
 
 | Failure | What the student sees |
 | --- | --- |
-| Invalid input (empty, malformed, too long) | |
-| The model times out | |
-| The model fails (error, no key) | |
-| The model's answer contradicts the decision, or invents a detail | |
+| Invalid input (empty, malformed, too long) | The explanation request is rejected and a clear validation message is shown. The confirmed availability decision is not changed. |
+| The model times out | The confirmed availability status remains visible and a safe deterministic fallback explanation is shown. |
+| The model fails (error, no key) | The page continues to work and shows a safe fallback explanation based on the deterministic `reasonCode`. |
+| The model's answer contradicts the decision, or invents a detail | The model output is rejected and replaced with the safe fallback. The deterministic availability status remains authoritative. |
 
 ### 3.4 The flow
 
-A written flow with arrows (`->`), or a diagram in a code block. Name your checker function and the
-adapter, and say which one decides availability.
-
 ```text
-(paste here)
-```
+Student enters room/time
+        ->
+canBook(request) + availabilityReason(request)
+        ->
+{ isAvailable, reasonCode }
+        ->
+UI shows the confirmed deterministic status
+        ->
+Student clicks "Explain availability"
+        ->
+explainAvailability(input, mockAdapter, timeoutMs)
+        ->
+validate input
+        ->
+mockAdapter generates explanation
+        ->
+validate model output
+        ->
+valid output -> show "Generated explanation"
+invalid / timeout / error -> show deterministic fallback
 
----
+canBook() / availabilityReason() decide availability.
+mockAdapter only explains the already-decided result and never changes it.
+```
 
 ## 4. Task 3 — build it with an AI assistant
 
