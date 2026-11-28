@@ -20,6 +20,7 @@ import { evaluateBooking } from '@/bookingLogic';
 import { canBook } from './booking';
 import { SAMPLE_BOOKINGS, SAMPLE_ROOMS } from '@/data';
 import type { Decision } from '@/types';
+import ExplanationPanel from './ExplanationPanel';
 
 const CURRENT_TIME_DEFAULT = '13:30';
 
@@ -228,6 +229,20 @@ const decision: Decision | null = useMemo(() => {
                     ? formatInterval({ start: startMin, end: endMin })
                     : null
                 }
+              />
+
+              <ExplanationPanel
+                roomLabel={selectedRoom.name}
+                start={startTime}
+                end={endTime}
+                startMinutes={startMin}
+                endMinutes={endMin}
+                nowMinutes={nowMinutes}
+                blocked={selectedRoom.blocked}
+                bookings={roomBookings.map((booking) => ({
+                  start: booking.start,
+                  end: booking.end,
+                }))}
               />
             </div>
           </section>
