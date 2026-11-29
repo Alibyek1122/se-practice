@@ -316,6 +316,8 @@ The review ran in ChatGPT using GPT-5.6 Sol in a read-only chat context. The rev
 
 I provided the proposed Week 11 changed-code context, the Week 11 README/handout requirements, the repository instructions from `AGENTS.md`, the existing booking rules and tests, F1–F5, and the AC1–AC6 project context. The reviewer inspected the explanation layer, the deterministic booking logic, the UI integration, and the new tests.
 
+The reviewer was given the proposed diff together with `README.md`, `AGENTS.md`, F1–F5, AC1–AC6, and the relevant tests. The review was read-only: it could inspect the supplied context but could not edit my local repository.
+
 ### 7.2 The review prompt and the answer
 
 What you sent, exactly (the deck's prompt):
@@ -424,54 +426,107 @@ I also manually inspected the E1–E7 test inputs. This confirmed that V2, V3 an
 
 A linter would not have caught V1 because the code is syntactically valid and type-correct; the problem is semantic output validation. It also would not catch V2–V4 because those are mismatches between the assignment's required scenarios and the test data. V5 and V6 are design/runtime concerns and also require inspection or targeted tests rather than ordinary linting.
 
-## 8. Task 7 — repair and regression-test
+## 8. Task 7 — fix two confirmed findings
 
 ### 8.1 The first fix
 
-**Finding:** V?
+**Finding:** V1
 
-**Why it is necessary:**
+**Why I chose it:** V1 was high severity because an explanation could agree with the unavailable decision while still inventing unsupported facts such as a person's name or booking purpose. That violates F2, so I treated it as the highest-priority correctness issue.
 
-**What I rejected from the assistant's proposal, and why:**
+**What I changed:** I added output validation in `app/src/explain.ts` so unsupported facts are rejected and the deterministic fallback is returned. I also added the regression test `V1 F2: invented booking detail is rejected and fallback is used`.
 
-The diff (`git diff`):
+**What I rejected:** I rejected adding a real AI provider or client-side API call because the task requires a mock adapter and prohibits client-side secrets/provider integration.
+
+The approved diff:
+
+```diff
++function usesOnlyAllowedFacts(
++  explanation: string,
++  input: ExplainInput
++): boolean {
++  ...
++  return outputTokens.every((token) => allowed.has(token));
++}
++
+ if (!outputAgrees(explanation, input.isAvailable)) {
+   return false;
+ }
++
++if (!usesOnlyAllowedFacts(explanation, input)) {
++  return false;
++}
+```
+
+Before the fix, the regression test failed because this invented output was accepted:
 
 ```text
-(paste here)
+Received:
+Atlas 101 is unavailable because Alice reserved it for a private meeting.
+
+Expected fallback:
+Atlas 101 is unavailable because the requested time overlaps an existing booking.
+
+Tests  1 failed | 9 passed (10)
 ```
+
+After the fix, the same regression test passed.
 
 ### 8.2 The second fix
 
-**Finding:** V?
+**Finding:** V2
 
-**Why it is necessary:**
+**Why I chose it:** V2 was high severity because E1–E5 manually supplied `reasonCode`, so those tests could pass even if the deterministic checker produced the wrong reason. This weakened the evidence that the deterministic checker remained authoritative.
 
-**What I rejected from the assistant's proposal, and why:**
+**What I changed:** I rewrote E1–E5 to construct the fixed booking scenarios, call `canBook()` and `availabilityReason()`, assert their deterministic results, and only then call `explainAvailability()`. I also corrected E4 to 12:30–12:00 and E7 to a 500-character room label.
 
-The diff (`git diff`):
+**What I rejected:** I rejected keeping the old tests only because green tests with manually supplied reason codes would not verify the required deterministic flow.
 
-```text
-(paste here)
+The approved diff:
+
+```diff
++import { availabilityReason, canBook } from './booking';
++
++function makeExplainInput(...) {
++  ...
++  return {
++    roomLabel,
++    start,
++    end,
++    isAvailable: canBook(bookingInput),
++    reasonCode: availabilityReason(bookingInput),
++  };
++}
+ 
+-test('E4 invalid time: malformed time input is rejected', ...)
++test('E4 invalid time: reversed interval returns invalid_time', ...)
+ 
+-  roomLabel: 'A'.repeat(61),
++  roomLabel: 'A'.repeat(500),
 ```
 
 ### 8.3 The final run
 
-The real output of the **full** suite after both fixes: the old booking tests and the feature tests
-together. Every test must pass.
+After both fixes I ran the full Vitest suite:
 
 ```text
-(paste here)
+RUN  v4.1.12 /Users/molshylykhalibyek/se-practice/week-11/app
+
+✓ src/explain.test.ts (10 tests) 10ms
+✓ src/booking.test.ts (28 tests) 5ms
+
+Test Files  2 passed (2)
+Tests       38 passed (38)
+Duration    216ms
 ```
 
-### 8.4 Ready for demonstration?
+I also ran `npm run build`, which completed successfully, and `npm run lint`, which completed with no ESLint errors. The lint command only printed the existing TypeScript parser compatibility warning.
 
-**Ready:** yes / no
+### 8.4 Demonstration readiness
 
-**What remains unresolved:**
+**Ready:** yes
 
-<!-- Write below this line -->
-
----
+V1 and V2 are fixed and the final suite is green with 38/38 tests passing. The deterministic booking checker remains authoritative, the explanation layer falls back safely, and the required E1–E9 cases are now represented correctly. The remaining low-severity hypotheses V5 and V6 concern optional fallback-source metadata and cancellation of a future real adapter; neither affects the required mock-only demonstration.
 
 ## 9. Checks I am keeping as FAIL or ERROR
 
@@ -494,3 +549,5 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      because the timeout was never armed; V1 was confirmed by a test that failed before the fix." -->
 
 <!-- Write your reflection below this line -->
+
+This practice showed me that a green test suite is not enough unless the tests actually represent the required scenarios. Before the review, all 37 tests passed, but V2 showed that several E1–E5 tests manually supplied the reason code instead of verifying the deterministic checker. I fixed this by deriving isAvailable and reasonCode from canBook() and availabilityReason(). V1 was also important because an explanation could contain invented booking details even when its availability status was correct. I added a regression test and stricter output validation so unsafe output falls back to deterministic text. After both fixes, the full suite passed 38/38 tests, including E8 timeout and E9 simulated API failure. The feature is ready for demonstration because model failure cannot change the booking decision.
