@@ -432,59 +432,84 @@ A linter would not have caught V1 because the code is syntactically valid and ty
 
 **Finding:** V1
 
-**Why I chose it:** V1 was high severity because an explanation could agree with the unavailable decision while still inventing unsupported facts such as a person's name or booking purpose. That violates F2, so I treated it as the highest-priority correctness issue.
+**Why this fix is necessary:** The explanation must never invent booking details, people, or purposes because F2 requires every generated explanation to use only facts supported by the deterministic result and supplied request data.
 
-**What I changed:** I added output validation in `app/src/explain.ts` so unsupported facts are rejected and the deterministic fallback is returned. I also added the regression test `V1 F2: invented booking detail is rejected and fallback is used`.
+**What I changed:** I added output validation in `src/explain.ts` so an explanation containing unsupported facts is rejected and replaced by the deterministic fallback. I also kept the regression test `V1 F2: invented booking detail is rejected and fallback is used`.
 
-**What I rejected:** I rejected adding a real AI provider or client-side API call because the task requires a mock adapter and prohibits client-side secrets/provider integration.
+**What I rejected from the agent's patch, and why:** Nothing from the focused V1 patch was rejected because every accepted change directly addressed unsupported model facts without adding a provider, API key, database, or unrelated feature.
 
-The approved diff:
+The diff I approved (`git diff`):
 
-```diff
+```text
+diff --git a/week-11/app/src/explain.ts b/week-11/app/src/explain.ts
+index 2784557..fe8bd59 100644
+--- a/week-11/app/src/explain.ts
++++ b/week-11/app/src/explain.ts
+@@ -127,6 +127,34 @@ function outputAgrees(
+   return !positiveClaim;
+ }
+ 
 +function usesOnlyAllowedFacts(
 +  explanation: string,
 +  input: ExplainInput
 +): boolean {
-+  ...
++  const allowed = new Set([
++    'the', 'a', 'an', 'is', 'are', 'for', 'from', 'to', 'because',
++    'requested', 'request', 'room', 'slot', 'booking', 'existing',
++    'time', 'times', 'available', 'unavailable', 'blocked',
++    'overlap', 'overlaps', 'overlapping', 'with', 'no', 'conflict',
++    'conflicts', 'deterministic', 'checker', 'found', 'this',
++    'satisfies', 'all', 'rules', 'can', 'cannot', 'be', 'booked',
++    'in', 'past', 'future', 'choose', 'later', 'invalid', 'check',
++    'start', 'end', 'exceeds', 'minute', 'minutes', 'limit',
++    'longer', 'than', 'shorter', 'period', '120',
++  ]);
++
++  const supplied = `${input.roomLabel} ${input.start} ${input.end}`
++    .toLowerCase()
++    .match(/[a-z0-9:]+/g) ?? [];
++
++  supplied.forEach((token) => allowed.add(token));
++
++  const outputTokens =
++    explanation.toLowerCase().match(/[a-z0-9:]+/g) ?? [];
++
 +  return outputTokens.every((token) => allowed.has(token));
 +}
 +
- if (!outputAgrees(explanation, input.isAvailable)) {
-   return false;
- }
-+
-+if (!usesOnlyAllowedFacts(explanation, input)) {
-+  return false;
-+}
+ function validateOutput(
+   output: ExplainOutput,
+   input: ExplainInput
+@@ -148,7 +176,10 @@ function validateOutput(
+     return false;
+   }
+ 
+-  if (!outputAgrees(explanation, input.isAvailable)) {
++  if (
++    !outputAgrees(explanation, input.isAvailable) ||
++    !usesOnlyAllowedFacts(explanation, input)
++  ) {
+     return false;
+   }
 ```
-
-Before the fix, the regression test failed because this invented output was accepted:
-
-```text
-Received:
-Atlas 101 is unavailable because Alice reserved it for a private meeting.
-
-Expected fallback:
-Atlas 101 is unavailable because the requested time overlaps an existing booking.
-
-Tests  1 failed | 9 passed (10)
-```
-
-After the fix, the same regression test passed.
 
 ### 8.2 The second fix
 
 **Finding:** V2
 
-**Why I chose it:** V2 was high severity because E1–E5 manually supplied `reasonCode`, so those tests could pass even if the deterministic checker produced the wrong reason. This weakened the evidence that the deterministic checker remained authoritative.
+**Why this fix is necessary:** The E1–E5 tests must prove that the deterministic checker produces the expected availability and reason code; manually inserting those expected values could hide a defect in `canBook()` or `availabilityReason()`.
 
-**What I changed:** I rewrote E1–E5 to construct the fixed booking scenarios, call `canBook()` and `availabilityReason()`, assert their deterministic results, and only then call `explainAvailability()`. I also corrected E4 to 12:30–12:00 and E7 to a 500-character room label.
+**What I changed:** I rewrote the fixed scenarios so the tests create booking inputs, call `canBook()` and `availabilityReason()`, assert those results, and then pass them to `explainAvailability()`. E4 now uses 12:30–12:00, and E7 uses a 500-character label.
 
-**What I rejected:** I rejected keeping the old tests only because green tests with manually supplied reason codes would not verify the required deterministic flow.
+**What I rejected from the agent's patch, and why:** I rejected keeping the original manually supplied reason codes because those tests could remain green even when the deterministic reason calculation was incorrect.
 
-The approved diff:
+The diff I approved (`git diff`):
 
 ```diff
+diff --git a/week-11/app/src/explain.test.ts b/week-11/app/src/explain.test.ts
+--- a/week-11/app/src/explain.test.ts
++++ b/week-11/app/src/explain.test.ts
+@@
 +import { availabilityReason, canBook } from './booking';
 +
 +function makeExplainInput(...) {
@@ -497,14 +522,13 @@ The approved diff:
 +    reasonCode: availabilityReason(bookingInput),
 +  };
 +}
- 
+@@
 -test('E4 invalid time: malformed time input is rejected', ...)
 +test('E4 invalid time: reversed interval returns invalid_time', ...)
- 
+@@
 -  roomLabel: 'A'.repeat(61),
 +  roomLabel: 'A'.repeat(500),
 ```
-
 ### 8.3 The final run
 
 After both fixes I ran the full Vitest suite:

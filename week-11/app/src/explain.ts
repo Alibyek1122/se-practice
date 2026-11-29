@@ -176,11 +176,10 @@ function validateOutput(
     return false;
   }
 
-  if (!outputAgrees(explanation, input.isAvailable)) {
-    return false;
-  }
-
-  if (!usesOnlyAllowedFacts(explanation, input)) {
+  if (
+    !outputAgrees(explanation, input.isAvailable) ||
+    !usesOnlyAllowedFacts(explanation, input)
+  ) {
     return false;
   }
 
