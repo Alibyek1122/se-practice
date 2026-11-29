@@ -1,0 +1,70 @@
+# week-11/submission.yml — your declaration for this lab.
+#
+# Facts only. Every explanation goes in lab-report.md; nothing here repeats prose.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+week: "11"
+
+student:
+  name: Alibyek Molshylykh
+  student_id: 24B030054
+  github: Alibyek1122
+
+assistant:
+  tool: ChatGPT
+  model: GPT-5.6 Sol
+  environment: chat
+
+reviewer:
+  tool: ChatGPT
+  model: GPT-5.6 Sol
+  same_model_as_builder: yes
+
+project:
+  starting_point: week-10
+  baseline_commit: 98b1a37
+  language: ts
+  vitest: 4.1.12
+
+feature:
+  adapter: mock
+  timeout_ms: 300
+  prompt_chosen: B
+
+counts:
+  tests_baseline: 28
+  tests_final: 38
+  cases_run: 9
+  findings_verified: 6
+  findings_confirmed: 4
+
+decision:
+  fixed: [V1, V2]
+  demo_ready: yes
+
+checker:
+  pass: 27
+  fail: 0
+  error: 0
+  commit: 6630109
+  known_fails: []
+
+review_findings:
+  - "V1: src/explain.ts allowed invented booking details, violating F2; the V1 regression test failed before the output-validation fix."
+  - "V2: E1-E5 in src/explain.test.ts supplied reasonCode directly instead of deriving it from canBook() and availabilityReason()."
+  - "V3: E4 used malformed 25:00 instead of the required reversed interval that should produce invalid_time."
+  - "V4: E7 used a 61-character roomLabel instead of the required 500-character long-input case."
+
+honesty:
+  changes_reviewed_by_me: yes
+  no_key_in_browser: yes
+  review_was_read_only: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
