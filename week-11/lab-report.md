@@ -262,59 +262,167 @@ I chose B because all three prompts produced correct and clear explanations, but
 
 Prompt B is stored in `src/explain.ts` as `SYSTEM_INSTRUCTION`.
 
-cd ~/se-practice
+## 6. Task 5 — tests
 
-mv ~/Desktop/"Screenshot 2026-11-29 at 17.54.18.png" \
-  week-11/evidence/explain-available.png
+### 6.1 The test cases
 
-mv ~/Desktop/"Screenshot 2026-11-29 at 17.54.30.png" \
-  week-11/evidence/explain-fallback.png
+**Verdict:** `pass`, `fail` or `not run`. **How:** the Vitest test title, or `manual` and what you did.
 
-ls -lh week-11/evidence
+| ID | Case | Expected | Observed | Verdict | How |
+| --- | --- | --- | --- | --- | --- |
+| E1 | available | The fixed available scenario should produce `available` and an explanation that agrees. | The explanation said available, but the test supplied `reasonCode: available` directly instead of deriving it from the fixed deterministic scenario. | fail | `E1 available: returns a generated explanation that agrees` |
+| E2 | overlap | The fixed overlap scenario should produce `overlap` and an unavailable explanation mentioning overlap. | The test checked fallback from a contradictory adapter, but supplied `reasonCode: overlap` directly instead of deriving it from the booking interval. | fail | `E2 overlap: contradictory model output is replaced by fallback` |
+| E3 | blocked room | A blocked room should deterministically produce `room_blocked` and an explanation that agrees. | The explanation mentioned blocked, but the test supplied `room_blocked` directly instead of verifying the deterministic checker first. | fail | `E3 blocked room: explanation agrees with room_blocked` |
+| E4 | invalid time | The fixed invalid interval should produce `invalid_time`. | The test used malformed `25:00` and verified input rejection instead of the fixed reversed-time scenario. | fail | `E4 invalid time: malformed time input is rejected` |
+| E5 | past time | The fixed past-time scenario should produce `past_time` and an explanation that agrees. | The explanation mentioned past, but the test supplied `past_time` directly rather than deriving it from the deterministic checker. | fail | `E5 past time: explanation agrees with past_time` |
+| E6 | empty input | Blank `roomLabel` is rejected before the adapter is called. | Blank room label was rejected with `Invalid roomLabel`. | pass | `E6 empty input: empty room label is rejected` |
+| E7 | long input | A 500-character room label is rejected. | A 61-character room label was rejected. This checks the same 60-character limit but does not reproduce the fixed 500-character case exactly. | fail | `E7 long input: room label over 60 characters is rejected` |
+| E8 | timeout | A never-resolving adapter returns the safe fallback within the timeout. | The fake adapter never resolved and `explainAvailability()` returned the deterministic fallback. | pass | `E8 F4: timeout returns the safe fallback` |
+| E9 | simulated API failure | A throwing adapter returns the safe fallback. | The fake adapter threw an error and `explainAvailability()` returned the deterministic fallback. | pass | `E9 F4: simulated API failure returns the safe fallback` |
+| UI | the UI never changes the deterministic decision | The confirmed booking decision remains unchanged when an explanation succeeds or fails. | The page remained **Available** in both screenshots. The generated explanation and the failure fallback were shown separately underneath it. | pass | manual: compared `explain-available.png` and `explain-fallback.png` |
+
+### 6.2 The run after the feature
+
+The real output of `npx vitest run` with `explain.test.ts` in place, before the review fixes:
+
+```text
+RUN  v4.1.12 /Users/molshylykhalibyek/se-practice/week-11/app
+
+✓ src/booking.test.ts (28 tests)
+✓ src/explain.test.ts (9 tests)
+
+Test Files  2 passed (2)
+Tests       37 passed (37)
+Start at    16:36:55
+Duration    278ms
+```
+
+This run was green, but the later read-only review found that several E1–E7 tests did not reproduce the fixed assignment scenarios exactly. I kept the real 37/37 result here and recorded those specification mismatches as review findings rather than treating a green test suite as proof that every required scenario was correct.
+
+### 6.3 Screenshots
+
+| File | What it shows |
+| --- | --- |
+| `evidence/explain-available.png` | Atlas 101 is deterministically shown as **Available** for 14:00–15:00. The separate **Generated explanation** panel also explains that the room is available. |
+| `evidence/explain-fallback.png` | The same deterministic **Available** result remains unchanged while `Simulate explanation failure` is enabled. The explanation panel displays **Safe fallback used** and a deterministic fallback explanation. |
+
+---
 
 ## 7. Task 6 — the agentic code review
 
 ### 7.1 The reviewer and its context
 
-Where it ran, how you made sure it could not edit, and what you gave it (the diff, README,
-`AGENTS.md`, the criteria):
+The review ran in ChatGPT using GPT-5.6 Sol in a read-only chat context. The reviewer did not have permission to edit my local repository, and I did not ask it to apply patches.
 
-<!-- Write below this line -->
+I provided the proposed Week 11 changed-code context, the Week 11 README/handout requirements, the repository instructions from `AGENTS.md`, the existing booking rules and tests, F1–F5, and the AC1–AC6 project context. The reviewer inspected the explanation layer, the deterministic booking logic, the UI integration, and the new tests.
 
 ### 7.2 The review prompt and the answer
 
 What you sent, exactly (the deck's prompt):
 
 ```text
-(paste here)
+Act as a read-only agentic code reviewer. Inspect the proposed diff in context, repository instructions, and tests. Review correctness, security, maintainability, and performance. For each issue, provide severity, affected file, evidence, reproduction or verification method, and a minimal recommendation. Do not edit files. Clearly distinguish confirmed findings from hypotheses.
 ```
 
 The reviewer's answer, pasted unedited:
 
 ```text
-(paste here)
+I reviewed the proposed Week 11 changes in read-only mode. I did not edit any files. I treated the deterministic booking checker as authoritative and checked the explanation feature against the supplied Week 11 contract and E1–E9 requirements.
+
+V1 — Confirmed — High — Correctness / safety — src/explain.ts
+
+validateOutput() checks length, sentence count, contradictory availability wording, and unexpected HH:MM times, but it does not actually reject invented booking details, people, purposes, or other unsupported facts. An adapter response such as “Atlas 101 is unavailable because Alice reserved it” could pass even though Alice was never supplied. This conflicts with F2: no invented booking details.
+
+Verification: Add a fake adapter returning a correct availability status plus an invented person or booking detail. Call explainAvailability() and check whether it returns that output instead of the deterministic fallback.
+
+Recommendation: Add a focused output-safety check or constrain accepted output to reason-specific facts from the structured input. Add a regression test beginning V1 F2:.
+
+V2 — Confirmed — High — Correctness / testing — src/explain.test.ts
+
+Several tests have the correct E-ID names but do not implement the fixed E1–E9 scenarios. E1 does not exercise 11:00–12:00 with now 09:00 and a 10:00–11:00 booking; E2 manually supplies reasonCode: 'overlap' instead of verifying the 10:30–11:30 deterministic overlap; E5 manually supplies past_time; therefore these tests can pass even if availabilityReason() is wrong.
+
+Verification: Temporarily change availabilityReason() to return an incorrect code. The current explanation tests can still pass because they manually construct the expected reasonCode.
+
+Recommendation: Build E1–E5 from booking inputs, call canBook() and availabilityReason(), assert the expected deterministic result, then pass that result to explainAvailability().
+
+V3 — Confirmed — Medium — Correctness / specification compliance — src/explain.test.ts
+
+E4 does not match the specified case. The required E4 is 12:30–12:00 → invalid_time; the current test uses malformed "25:00" and expects explainAvailability() to reject the input. That checks F3, but it does not verify the required deterministic invalid_time case.
+
+Verification: Replace the E4 scenario with start 12:30, end 12:00, obtain the reason from availabilityReason(), and assert invalid_time.
+
+Recommendation: Keep a separate malformed-time validation test if desired, but make the test titled E4 use the fixed 12:30–12:00 case.
+
+V4 — Confirmed — Medium — Testing / specification compliance — src/explain.test.ts
+
+E7 is specified as a 500-character room label, while the current E7 test uses only 61 characters. Both are over the 60-character limit, so the validation implementation is exercised, but the fixed common test case is not reproduced exactly.
+
+Verification: Inspect the E7 test and compare roomLabel: 'A'.repeat(61) with the required 500-character input.
+
+Recommendation: Change E7 to 'A'.repeat(500).
+
+V5 — Hypothesis / design risk — Low — Maintainability / UI transparency — src/ExplanationPanel.tsx, src/explain.ts
+
+The UI decides whether to display “Safe fallback used” from simulateFailure, not from the actual result of explainAvailability(). explainAvailability() can also return fallback because of timeout or rejected model output. In those cases the UI has no metadata telling it that fallback was used.
+
+Verification: Use an adapter that returns an invalid or contradictory output without setting simulateFailure; observe whether the fallback text appears without the “Safe fallback used” label.
+
+Recommendation: Optionally return metadata such as { explanation, source: 'adapter' | 'fallback' }, or otherwise let the UI determine fallback from the actual result rather than the checkbox.
+
+V6 — Hypothesis / future performance risk — Low — Performance / reliability — src/explain.ts
+
+withTimeout() rejects after the timeout but does not cancel the underlying adapter operation. This is harmless for the current mock, but a future real network adapter could continue doing work after the UI has already fallen back.
+
+Verification: Use an adapter that performs a delayed side effect after the timeout and confirm that the side effect still occurs.
+
+Recommendation: No change is required for the graded mock. If a real server adapter is added later, support cancellation with an abort signal.
+
+Security review:
+
+I found no confirmed client-side secret or provider-call issue in the proposed Week 11 feature as shared. The implementation uses a mock adapter and does not require an API key, provider SDK, or provider URL. The explanation is rendered as React text rather than inserted as raw HTML, so I do not see evidence of an XSS issue in this change.
+
+Priority:
+
+The two most important confirmed findings are V1 and V2. V1 affects the core F2 safety contract because untrusted model text can introduce unsupported booking facts. V2 weakens the evidence that the deterministic checker remains authoritative because the feature tests manually supply reason codes instead of proving that the specified booking scenarios produce them.
+
+No files were edited during this review.
 ```
 
 ### 7.3 The findings, verified
 
-At least **three**; at least **two** `confirmed`. **Category:** `correctness`, `security`,
-`maintainability`, `performance` or `tests`. **Severity:** `high`, `medium` or `low`. **Found by:**
-`reviewer`, `me` or `both`.
-
 | ID | Finding (short) | Category | Severity | File | How I verified it | Label | Found by |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| V1 | | | | | | | |
-| V2 | | | | | | | |
-| V3 | | | | | | | |
+| V1 | Model output can include invented booking/person details and still pass validation. | correctness | high | `app/src/explain.ts` | I added `V1 F2: invented booking detail is rejected and fallback is used`. Before the fix the real run failed: the received output was `"Atlas 101 is unavailable because Alice reserved it for a private meeting."` instead of the deterministic overlap fallback. | confirmed | both |
+| V2 | E1–E5 manually provide `reasonCode` instead of proving the deterministic checker produces it for the fixed scenarios. | tests | high | `app/src/explain.test.ts` | I inspected the tests and confirmed that the inputs directly set values such as `reasonCode: 'overlap'` and `reasonCode: 'past_time'` rather than calling `availabilityReason()` on the fixed booking scenarios. | confirmed | reviewer |
+| V3 | E4 tests malformed `25:00` instead of the fixed reversed interval 12:30–12:00. | tests | medium | `app/src/explain.test.ts` | I inspected the E4 test and compared its input with the required E4 case. | confirmed | reviewer |
+| V4 | E7 uses 61 characters instead of the specified 500-character label. | tests | medium | `app/src/explain.test.ts` | I inspected `roomLabel: 'A'.repeat(61)` and compared it with the required long-input case. | confirmed | reviewer |
+| V5 | The UI fallback label is tied to `simulateFailure`, not necessarily to the actual explanation source. | maintainability | low | `app/src/ExplanationPanel.tsx` | I inspected the state flow. I did not run a separate UI reproduction with an invalid adapter output, so I did not promote it to confirmed. | plausible | reviewer |
+| V6 | A timed-out adapter is not cancelled underneath `withTimeout()`. | performance | low | `app/src/explain.ts` | I inspected `withTimeout()`. The current project uses a mock adapter, and I did not run a delayed-side-effect reproduction. | plausible | reviewer |
 
 ### 7.4 My own inspection, and the linter
 
-What you checked by hand that the reviewer did not, and which of these findings a linter would have
-caught and which it could not:
+I independently verified V1 with a regression test rather than accepting the reviewer's claim. Before the fix, `npx vitest run src/explain.test.ts` produced:
 
-<!-- Write below this line -->
+```text
+❯ src/explain.test.ts (10 tests | 1 failed)
 
----
+× V1 F2: invented booking detail is rejected and fallback is used
+
+Expected:
+Atlas 101 is unavailable because the requested time overlaps an existing booking.
+
+Received:
+Atlas 101 is unavailable because Alice reserved it for a private meeting.
+
+Test Files  1 failed (1)
+Tests       1 failed | 9 passed (10)
+```
+
+I also manually inspected the E1–E7 test inputs. This confirmed that V2, V3 and V4 are specification/test-quality findings rather than failures that ESLint would detect.
+
+`npm run lint` completed without ESLint errors before the review fixes. It printed only the existing TypeScript parser compatibility warning for TypeScript 5.6.3.
+
+A linter would not have caught V1 because the code is syntactically valid and type-correct; the problem is semantic output validation. It also would not catch V2–V4 because those are mismatches between the assignment's required scenarios and the test data. V5 and V6 are design/runtime concerns and also require inspection or targeted tests rather than ordinary linting.
 
 ## 8. Task 7 — repair and regression-test
 

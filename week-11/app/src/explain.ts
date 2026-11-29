@@ -127,6 +127,34 @@ function outputAgrees(
   return !positiveClaim;
 }
 
+function usesOnlyAllowedFacts(
+  explanation: string,
+  input: ExplainInput
+): boolean {
+  const allowed = new Set([
+    'the', 'a', 'an', 'is', 'are', 'for', 'from', 'to', 'because',
+    'requested', 'request', 'room', 'slot', 'booking', 'existing',
+    'time', 'times', 'available', 'unavailable', 'blocked',
+    'overlap', 'overlaps', 'overlapping', 'with', 'no', 'conflict',
+    'conflicts', 'deterministic', 'checker', 'found', 'this',
+    'satisfies', 'all', 'rules', 'can', 'cannot', 'be', 'booked',
+    'in', 'past', 'future', 'choose', 'later', 'invalid', 'check',
+    'start', 'end', 'exceeds', 'minute', 'minutes', 'limit',
+    'longer', 'than', 'shorter', 'period', '120',
+  ]);
+
+  const supplied = `${input.roomLabel} ${input.start} ${input.end}`
+    .toLowerCase()
+    .match(/[a-z0-9:]+/g) ?? [];
+
+  supplied.forEach((token) => allowed.add(token));
+
+  const outputTokens =
+    explanation.toLowerCase().match(/[a-z0-9:]+/g) ?? [];
+
+  return outputTokens.every((token) => allowed.has(token));
+}
+
 function validateOutput(
   output: ExplainOutput,
   input: ExplainInput
@@ -149,6 +177,10 @@ function validateOutput(
   }
 
   if (!outputAgrees(explanation, input.isAvailable)) {
+    return false;
+  }
+
+  if (!usesOnlyAllowedFacts(explanation, input)) {
     return false;
   }
 
