@@ -89,47 +89,54 @@ As a student, I want to check whether Room A-101 is available for a selected sta
 
 | Part | File in `app/` (and function) | What it does |
 | --- | --- | --- |
-| Validation | | |
-| Availability calculation | | |
-| UI display | | |
+| Validation | `src/week12Validation.ts` — `validateWeek12Input()` | Validates `start`, `now`, and `durationMinutes`, converts valid times to minutes, rejects non-whole or non-positive duration, and rejects bookings that extend past 24:00. |
+| Availability calculation | `src/week12Availability.ts` — `evaluateWeek12Availability()` | Applies the deterministic rules in the required order: `invalid_time`, `past_time`, `too_long`, `room_blocked`, `overlap`, then `available`. It reads fixed bookings B1 and B2 without modifying them. |
+| UI display | `src/Week12Checker.tsx` — `Week12Checker()` | Displays start, duration, current time and blocked-room controls, fixed B1/B2 bookings, and the resulting `isAvailable`, `reasonCode`, and message. |
 
 ### 4.2 How to run it
 
 ```text
-(paste here)
+cd ~/se-practice/week-12/app
+npm install
+npx vitest run
+npm run build
+npm run lint
+npm run dev
 ```
+
+The final automated test run passed 46/46 tests. The production build completed successfully. ESLint completed without errors; it printed the existing warning that TypeScript 5.6.3 is newer than the version officially supported by the installed `@typescript-eslint/typescript-estree`.
 
 ### 4.3 The implementation prompt and the answer
 
-What you sent, exactly (the deck's prompt with `[environment]` replaced, and the contract if you sent
-it):
+What I sent, exactly:
 
 ```text
-(paste here)
+Act as a software engineering assistant. Implement the Smart Campus availability contract in my computer (React + TypeScript, Vite). Keep all six acceptance criteria unchanged. Use fictional data only. Separate deterministic booking rules from presentation. Explain limitations and provide tests. Do not invent successful test results.
 ```
 
-The assistant's answer, pasted unedited (its description of each changed file is enough if the code
-is long):
+The assistant's answer, pasted unedited:
 
 ```text
-(paste here)
+I will keep the existing Week 11 booking rules intact and implement the Week 12 contract in separate modules so the three responsibilities are visible and testable.
+
+The implementation uses src/week12Validation.ts for input validation, src/week12Availability.ts for deterministic availability calculation, and src/Week12Checker.tsx for presentation. App.tsx renders the Week 12 checker, and src/week12Availability.test.ts contains T1-T8 tests.
+
+The fixed fictional data is Room A-101 with B1 10:00-11:00 and B2 14:00-15:00. The rules are applied in the required order and the fixed bookings are never mutated. The implementation has no API, database, login or personal data. A limitation is that it handles same-day times only and does not support bookings that cross midnight. No successful test result was claimed before running Vitest.
 ```
 
 ### 4.4 Every changed file, decided
 
-**Decision:** `accept`, `modify` or `reject`.
-
 | File | What the assistant changed | Decision | Why |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
+| `app/src/week12Validation.ts` | Added time parsing and validation for start, now, duration and same-day end time. | accept | It keeps validation separate from booking logic and implements the Week 12 input contract. |
+| `app/src/week12Availability.ts` | Added the deterministic availability function, Room A-101, B1/B2 and six required reason codes. | accept | It follows the required rule order and does not modify fixed booking data. |
+| `app/src/Week12Checker.tsx` | Added the Week 12 UI controls, fixed-booking display and decision output. | accept | It keeps presentation separate from deterministic rules and shows the required output fields. |
+| `app/src/App.tsx` | Replaced the Week 11 page entry with the Week 12 checker component. | accept | The Week 12 assignment needs the new start-plus-duration interface as the visible code-based implementation. |
+| `app/src/week12Availability.test.ts` | Added automated T1-T8 contract tests. | accept | The tests directly cover the fixed Week 12 cases, including touching B2 and unchanged bookings. |
 
 ### 4.5 Desktop and narrow screens
 
-<!-- What evidence/code-desktop.png and evidence/code-narrow.png show, and anything you changed so the
-     page works at phone width. Write below this line -->
-
----
+`evidence/code-desktop.png` shows the code-based Room A-101 checker at desktop width with B1 and B2, the four input controls, and the deterministic decision fields. `evidence/code-narrow.png` shows the same interface at phone width. The responsive grid collapses into a single-column layout so the controls and decision remain readable without changing the booking rules.
 
 ## 5. Task 4 — the low-code build
 
