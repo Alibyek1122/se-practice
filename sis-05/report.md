@@ -1,8 +1,8 @@
 # SIS #05 — Report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Alibyek Molshylykh
+**Group:** Monday 16:00 - 19:00
+**Date:** 05.12.2026
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -11,15 +11,17 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 ## 1. Setup and the project
 
+## 1. Setup and the project
+
 | | |
 | --- | --- |
-| Project (name, and what it does in one line) | |
-| Language and stack | |
-| Where it comes from (my own / Smart Campus / other: say what) | |
-| Baseline commit — the project brought in unchanged (§3 of the README) | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Where I ran the commands (my computer / Codespace / Bolt terminal / …) | |
+| Project (name, and what it does in one line) | Booking Availability Checker — checks whether a requested booking can be accepted under deterministic booking rules. |
+| Language and stack | Python 3, `unittest` |
+| Where it comes from (my own / Smart Campus / other: say what) | my own — copied unchanged from my Week 05 project |
+| Baseline commit — the project brought in unchanged (§3 of the README) | `2baf538` |
+| Assistant (tool) | ChatGPT |
+| Exact model (with its version, or `not displayed`) | GPT-5.6 Sol |
+| Where I ran the commands (my computer / Codespace / Bolt terminal / …) | my computer |
 
 ---
 
@@ -31,11 +33,11 @@ Real paths in `project/`.
 
 | Part | Where (paths) and what it does |
 | --- | --- |
-| Entry points | |
-| Modules | |
-| Dependencies (and where they are declared) | |
-| Tests | |
-| Build / run scripts | |
+| Entry points | `project/booking.py` — contains the booking availability logic exposed through `can_book(...)`. |
+| Modules | `project/booking.py` — deterministic booking rules; `project/original/booking_v1.py` — original earlier version kept for reference. |
+| Dependencies (and where they are declared) | Python standard library only. There is no `requirements.txt`, `pyproject.toml`, or other dependency declaration file in the baseline project. |
+| Tests | `project/test_booking.py` — unit tests for booking validation, duration, blocked-room, overlap, boundary, and valid-booking behaviour. |
+| Build / run scripts | No dedicated build or run script exists. The project is checked directly with Python and `unittest`. |
 
 ### 2.2 Commands
 
@@ -44,16 +46,43 @@ At least three. **Kind:** `test`, `lint`, `type`, `build` or `run`. **Exists:** 
 
 | Command | Kind | Exists | Result | Note |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
+| `python -m unittest -v` | test | yes | pass | Baseline test suite ran 21 tests successfully. |
+| `python -m py_compile booking.py test_booking.py` | build | yes | pass | Both Python files compile without syntax errors. |
+| `python booking.py` | run | yes | pass | The module can be executed by Python, although the baseline has no dedicated CLI or user interface. |
+| `ruff check .` | lint | no | missing | No lint tool or lint configuration is declared in the baseline project. |
 
 ### 2.3 Baseline output
 
-The **real** output of the baseline test run (or of running the program, if there were no tests):
+The **real** output of the baseline test run:
 
 ```text
-(paste here)
+python -m unittest -v 2>&1 | tee ../evidence/baseline-tests.txt
+test_between_two_bookings (test_booking.BookingTests.test_between_two_bookings) ... ok
+test_blocked_room_is_rejected (test_booking.BookingTests.test_blocked_room_is_rejected) ... ok
+test_contains_existing_booking (test_booking.BookingTests.test_contains_existing_booking) ... ok
+test_empty_existing (test_booking.BookingTests.test_empty_existing) ... ok
+test_end_after_midnight (test_booking.BookingTests.test_end_after_midnight) ... ok
+test_end_at_midnight (test_booking.BookingTests.test_end_at_midnight) ... ok
+test_exactly_two_hours_is_allowed (test_booking.BookingTests.test_exactly_two_hours_is_allowed) ... ok
+test_existing_remains_unchanged (test_booking.BookingTests.test_existing_remains_unchanged) ... ok
+test_identical_booking (test_booking.BookingTests.test_identical_booking) ... ok
+test_inside_existing_booking (test_booking.BookingTests.test_inside_existing_booking) ... ok
+test_one_minute_booking (test_booking.BookingTests.test_one_minute_booking) ... ok
+test_over_two_hours_is_rejected (test_booking.BookingTests.test_over_two_hours_is_rejected) ... ok
+test_overlap_is_rejected (test_booking.BookingTests.test_overlap_is_rejected) ... ok
+test_overlap_second_booking (test_booking.BookingTests.test_overlap_second_booking) ... ok
+test_reversed_time (test_booking.BookingTests.test_reversed_time) ... ok
+test_start_in_past (test_booking.BookingTests.test_start_in_past) ... ok
+test_start_one_minute_after_now (test_booking.BookingTests.test_start_one_minute_after_now) ... ok
+test_starts_now_is_rejected (test_booking.BookingTests.test_starts_now_is_rejected) ... ok
+test_touching_end_is_allowed (test_booking.BookingTests.test_touching_end_is_allowed) ... ok
+test_touching_existing_start (test_booking.BookingTests.test_touching_existing_start) ... ok
+test_zero_duration (test_booking.BookingTests.test_zero_duration) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.000s
+
+OK
 ```
 
 ### 2.4 Weaknesses and missing checks
@@ -63,9 +92,10 @@ it) or `assumption` (not yet shown).
 
 | # | Weakness or missing check | Evidence | Kind |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | The project has no dependency or environment declaration, so a new agent has no explicit record of the expected Python environment. | Repository map: no `requirements.txt`, `pyproject.toml`, or equivalent file exists in `project/`. | fact |
+| 2 | The project has no configured lint or static-analysis command, so style and some quality problems are not automatically checked. | `ruff check .` is not part of the project setup and no lint configuration exists in `project/`. | fact |
+| 3 | The project has no agent-specific operating instructions explaining safe commands, architecture, conventions, or forbidden actions. | There is no `project/AGENTS.md` in the unchanged baseline. | fact |
+| 4 | There is no dedicated user-facing run script or CLI that demonstrates the booking decision from input to output. | Repository map contains the booking module and tests but no separate CLI or application entry-point file. | fact |
 
 ### 2.5 Acceptance criteria
 
@@ -73,9 +103,11 @@ Three to five things that must still be true after every change, and how you che
 
 | ID | Must remain true | How I check it (a test, a command, a step) |
 | --- | --- | --- |
-| AC1 | | |
-| AC2 | | |
-| AC3 | | |
+| AC1 | A booking must start later than `now`; a booking in the past or at the current time must be rejected. | Run `python -m unittest -v` and verify the corresponding time-validation tests pass. |
+| AC2 | A booking must have a valid interval within the day and its duration must not exceed 120 minutes. | Run `python -m unittest -v` and verify duration and boundary tests pass. |
+| AC3 | A blocked room must not accept a new booking. | Run the blocked-room unit test in `test_booking.py`. |
+| AC4 | A requested booking must be rejected when it overlaps an existing active booking, while touching endpoints remains allowed. | Run the overlap and boundary-touching tests in `test_booking.py`. |
+| AC5 | All existing baseline behaviour must remain green after repository-readiness or risk-mitigation changes. | Run the full `python -m unittest -v` suite and require all 21 baseline tests to pass. |
 
 ---
 
