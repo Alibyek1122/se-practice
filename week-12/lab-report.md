@@ -144,53 +144,63 @@ The fixed fictional data is Room A-101 with B1 10:00-11:00 and B2 14:00-15:00. T
 
 | | |
 | --- | --- |
-| Builder | |
-| Plan (must be a free one: say so) | |
-| Built-in AI used (`no`, or `yes` and for what) | |
-| Export (what is in `lowcode/`) | |
+| Builder | Google Sheets |
+| Plan (must be a free one: say so) | Free Google account / free Google Sheets plan |
+| Built-in AI used (`no`, or `yes` and for what) | no |
+| Export (what is in `lowcode/`) | Exported Google Sheets workbook as an `.xlsx` file containing the inputs, fixed B1/B2 data, formulas and outputs. |
 
 ### 5.2 The configuration
 
 | | |
 | --- | --- |
-| Start-time control | |
-| Duration control | |
-| Room-status control | |
-| Current-time control | |
-| Bookings data (where B1 and B2 live) | |
-| Availability workflow (the rules, in order) | |
-| Expressions or scripts (paste each one) | |
+| Start-time control | Cell `B5`, formatted as a time. |
+| Duration control | Cell `B6`, numeric whole-minute input. |
+| Room-status control | Cell `B8`, `yes` / `no`. |
+| Current-time control | Cell `B7`, formatted as a time; `09:00` for T1–T8. |
+| Bookings data (where B1 and B2 live) | B1 is stored in `D4:F4` as `B1 / 10:00 / 11:00`; B2 is stored in `D5:F5` as `B2 / 14:00 / 15:00`. |
+| Availability workflow (the rules, in order) | The `B12` formula applies `invalid_time`, `past_time`, `too_long`, `room_blocked`, `overlap`, then `available`. `B11` converts the reason code to the boolean availability result, and `B13` displays a clear message. |
+| Expressions or scripts (paste each one) | The three formulas below. |
+
+`B12` — `reasonCode`:
+
+```text
+=IF(OR(NOT(ISNUMBER(B6));B6<=0;B6<>INT(B6);B5+B6/1440>1);"invalid_time";IF(B5<=B7;"past_time";IF(B6>120;"too_long";IF(LOWER(B8)="yes";"room_blocked";IF(OR(AND(B5<F4;B5+B6/1440>E4);AND(B5<F5;B5+B6/1440>E5));"overlap";"available")))))
+```
+
+`B11` — `isAvailable`:
+
+```text
+=B12="available"
+```
+
+`B13` — `message`:
+
+```text
+=IF(B12="available";"Room A-101 is available.";IF(B12="overlap";"The requested time overlaps an existing booking.";IF(B12="room_blocked";"Room A-101 is blocked.";IF(B12="past_time";"Choose a start time later than now.";IF(B12="too_long";"A booking can last at most 120 minutes.";"Enter a valid start time and positive whole-number duration.")))))
+```
 
 ### 5.3 What the builder cannot implement
 
-One row per requirement it could not meet, and what you did instead. If it met them all, one row:
-`none`, and how you know.
-
 | Requirement | What I did instead |
 | --- | --- |
-| | |
+| none | Google Sheets could implement all six required availability criteria using input cells and deterministic formulas. I verified the required reason codes using the T1–T8 cases. |
 
 ### 5.4 Incomplete, mocked or simulated
 
-<!-- Name every part of the low-code build that is not real. "None" only if true. Write below this line -->
-
----
+None. The inputs are real editable Google Sheets cells, the B1 and B2 booking data are stored in the sheet, and `isAvailable`, `reasonCode` and `message` are calculated by formulas rather than typed manually.
 
 ## 6. Task 5 — the identical tests
 
-**Input** and **Expected** come from README §3.5, copied **before** either build. **Verdict:**
-`PASS`, `FAIL`, `SIMULATED` or `NOT RUN`.
-
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | 11:30, 60 min | Available · `available` | | | | |
-| T2 | 10:30, 60 min | Unavailable · `overlap` | | | | |
-| T3 | 11:30, 60 min, blocked = yes | Unavailable · `room_blocked` | | | | |
-| T4 | 11:30, 0 min | validation error · `invalid_time` | | | | |
-| T5 | 11:30, 121 min | validation error · `too_long` | | | | |
-| T6 | 08:00, 30 min | validation error · `past_time` | | | | |
-| T7 | 13:00, 60 min, ends when B2 starts | Available · `available` | | | | |
-| T8 | Run T1–T7, then inspect bookings | still exactly B1 and B2 · `unchanged` | | | | |
+| T1 | `11:30, 60` | `available` | `true, available` | PASS | `TRUE, available` | PASS |
+| T2 | `10:30, 60` | `overlap` | `false, overlap` | PASS | `FALSE, overlap` | PASS |
+| T3 | `11:30, 60, blocked` | `room_blocked` | `false, room_blocked` | PASS | `FALSE, room_blocked` | PASS |
+| T4 | `11:30, 0` | `invalid_time` | `false, invalid_time` | PASS | `FALSE, invalid_time` | PASS |
+| T5 | `11:30, 121` | `too_long` | `false, too_long` | PASS | `FALSE, too_long` | PASS |
+| T6 | `08:00, 30` | `past_time` | `false, past_time` | PASS | `FALSE, past_time` | PASS |
+| T7 | `13:00, 60` | `available` | `true, available` | PASS | `TRUE, available` | PASS |
+| T8 | after T1–T7 | `unchanged` | B1 `10:00–11:00`, B2 `14:00–15:00` unchanged | PASS | B1 `10:00–11:00`, B2 `14:00–15:00` unchanged | PASS |
 
 ---
 
