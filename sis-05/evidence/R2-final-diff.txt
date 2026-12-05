@@ -1,0 +1,51 @@
+diff --git a/.github/workflows/sis-05.yml b/.github/workflows/sis-05.yml
+new file mode 100644
+index 0000000..5792410
+--- /dev/null
++++ b/.github/workflows/sis-05.yml
+@@ -0,0 +1,31 @@
++name: SIS 05 Booking Tests
++
++on:
++  push:
++    branches:
++      - sis-05
++  pull_request:
++    paths:
++      - "sis-05/project/**"
++      - ".github/workflows/sis-05.yml"
++
++jobs:
++  test:
++    runs-on: ubuntu-latest
++
++    steps:
++      - name: Checkout repository
++        uses: actions/checkout@v4
++
++      - name: Set up Python
++        uses: actions/setup-python@v5
++        with:
++          python-version: "3.x"
++
++      - name: Run booking tests
++        working-directory: sis-05/project
++        run: python -m unittest -v
++
++      - name: Syntax check
++        working-directory: sis-05/project
++        run: python -m py_compile booking.py test_booking.py
+diff --git a/sis-05/project/README.md b/sis-05/project/README.md
+index da240db..dabb5a4 100644
+--- a/sis-05/project/README.md
++++ b/sis-05/project/README.md
+@@ -26,4 +26,8 @@ Command: python -m py_compile booking.py test_booking.py
+ 
+ Command: python booking.py
+ 
+-No package installation is required because the project uses only the Python standard library.
++No third-party package installation is required because the project uses only the Python standard library.
++
++## Continuous integration
++
++The repository workflow `.github/workflows/sis-05.yml` runs the unit tests and syntax check for SIS 05.

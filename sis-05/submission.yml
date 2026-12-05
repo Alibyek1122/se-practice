@@ -1,0 +1,61 @@
+# sis-05/submission.yml — your declaration for this SIS.
+#
+# Facts only. Every explanation goes in report.md; nothing here repeats prose.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+schema: 1
+assignment: "sis-05"
+
+student:
+  name: Alibyek Molshylykh
+  student_id: 24B030054
+  group: "Monday 16:00 - 19:00"
+  github: Alibyek1122
+
+assistant:
+  tool: ChatGPT
+  model: GPT-5.6 Sol
+
+project:
+  name: Booking Availability Checker
+  language: python
+  origin: own
+  baseline_commit: 2baf538
+
+counts:
+  findings: 5
+  risks: 5
+  risks_confirmed: 5
+  exchanges: 3
+
+decision:
+  pattern: not-warranted
+  level: 0
+  top_two: [R1, R2]
+  mitigated: [R1, R2]
+  release: conditional
+
+checker:
+  pass: 23
+  fail: 0
+  error: 0
+  commit: 9e9f6ed
+  known_fails: []
+
+review_findings:
+  - "R1: non-integer booking input produced a TypeError before the mitigation; the targeted R1 test passed after the type guard."
+  - "R2: no CI workflow existed during the review, so .github/workflows/sis-05.yml was added to run tests and syntax checks."
+  - "Readiness row 1b: no configured lint or static type checker was found, so the repository remains below Level 1."
+  - "AC4: overlap and endpoint-touching behaviour remained covered by the existing booking tests after the mitigations."
+
+honesty:
+  baseline_unchanged: yes
+  review_was_read_only: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes
