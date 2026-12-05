@@ -387,12 +387,13 @@ The reviewed diff:
 
 ```text
 diff --git a/sis-05/project/booking.py b/sis-05/project/booking.py
-index ac8d0ce..f542135 100644
+index ac8d0ce..5f5ca1b 100644
 --- a/sis-05/project/booking.py
 +++ b/sis-05/project/booking.py
 @@ -1,5 +1,9 @@
  def can_book(start, end, now, blocked, existing):
-     """Return whether the requested interval can be booked for this room."""
+-    """Return whether the requested interval can be booked for this room."""
++    """Return False for invalid input types or unavailable booking intervals."""
 +
 +    if not all(type(value) is int for value in (start, end, now)):
 +        return False
@@ -419,7 +420,6 @@ index 66de05a..4629c32 100644
 +
  if __name__ == "__main__":
      unittest.main()
-
 ```
 
 ### 8.2 The second mitigation
@@ -437,6 +437,8 @@ A fail-first unit test is not feasible for R2 because the risk was missing CI in
 ```
 
 The diff (`git diff`):
+
+```text
 diff --git a/.github/workflows/sis-05.yml b/.github/workflows/sis-05.yml
 new file mode 100644
 index 0000000..5792410
@@ -474,11 +476,20 @@ index 0000000..5792410
 +      - name: Syntax check
 +        working-directory: sis-05/project
 +        run: python -m py_compile booking.py test_booking.py
-
-
-```text
-Paste the real output from:
-git show --format= 3ddc2b1 -- .github/workflows/sis-05.yml
+diff --git a/sis-05/project/README.md b/sis-05/project/README.md
+index da240db..dabb5a4 100644
+--- a/sis-05/project/README.md
++++ b/sis-05/project/README.md
+@@ -26,4 +26,8 @@ Command: python -m py_compile booking.py test_booking.py
+ 
+ Command: python booking.py
+ 
+-No package installation is required because the project uses only the Python standard library.
++No third-party package installation is required because the project uses only the Python standard library.
++
++## Continuous integration
++
++The repository workflow `.github/workflows/sis-05.yml` runs the unit tests and syntax check for SIS 05.
 ```
 
 ### 8.3 The final checks
@@ -569,6 +580,28 @@ The local evidence supports a conditional release. R1 was reproduced with a fail
      were flaky was unsupported: ten runs, ten passes." -->
 
 <!-- Write your reflection below this line -->
+
+Paragraph 1:
+- I used ChatGPT, GPT-5.6 Sol.
+- Explain what project context I gave it.
+- Mention booking.py, tests, README, AGENTS.md.
+
+Paragraph 2:
+- Useful suggestion: R1 input type validation.
+- Weak/unverified suggestion: original/booking_v1.py might confuse an agent.
+- Explain why I marked that only plausible.
+
+Paragraph 3:
+- I personally inspected booking.py and test_booking.py.
+- R1 test first produced TypeError.
+- After the fix, 22/22 tests passed.
+- py_compile exit code was 0.
+- I also checked missing CI/lint and Python version.
+
+Paragraph 4:
+- Explain how AGENTS.md helped with safe commands and forbidden actions.
+- Mention what still needs improvement:
+  lint/type checker, exact Python version, logging, review gate.
 
 ---
 
