@@ -117,9 +117,9 @@ Three to five things that must still be true after every change, and how you che
 
 | | |
 | --- | --- |
-| File (`project/AGENTS.md` or `project/CLAUDE.md`) | |
-| Created or improved? | |
-| Does the assistant load it by itself? (`yes` / `no, I pasted it` / `not sure, I pasted it`) | |
+| File (`project/AGENTS.md` or `project/CLAUDE.md`) | `project/AGENTS.md` |
+| Created or improved? | created |
+| Does the assistant load it by itself? (`yes` / `no, I pasted it` / `not sure, I pasted it`) | `not sure, I pasted it` |
 
 ### 3.2 What it covers
 
@@ -127,13 +127,13 @@ Where each topic is in the file (the heading, or the line).
 
 | Topic | Where in the file |
 | --- | --- |
-| Purpose | |
-| Architecture | |
-| Setup | |
-| Safe commands | |
-| Coding conventions | |
-| Test expectations | |
-| Forbidden actions | |
+| Purpose | `# Purpose` |
+| Architecture | `# Architecture` |
+| Setup | `# Setup` |
+| Safe commands | `# Safe commands` |
+| Coding conventions | `# Coding conventions` |
+| Test expectations | `# Test expectations` |
+| Forbidden actions | `# Forbidden actions` |
 
 ---
 
@@ -141,25 +141,76 @@ Where each topic is in the file (the heading, or the line).
 
 ### 4.1 The maintainability problem
 
-<!-- One problem: the file and lines, and why it makes the code harder to change. Write below this line -->
+The booking rules are concentrated in `project/booking.py` inside the `can_book()` function. Several validation and availability conditions are evaluated in one function, so adding many more independent booking policies in the future could make that function harder to change and review.
 
 ### 4.2 The pattern I evaluated
 
-<!-- Strategy, Adapter, or another you can name; what it would change for this problem. Write below this line -->
+I evaluated the Strategy pattern. Each booking rule or policy could be represented by a separate strategy and evaluated through a common interface. This could be useful if the application later supports different booking policies for different rooms or organisations. For the current small deterministic checker, however, it would introduce more classes and indirection than the existing rules require.
 
 ### 4.3 My decision, before and after
 
-**Decision:** applied / not warranted
+**Decision:** not warranted
 
-<!-- Why, and the structure before and after (functions, modules, or a diagram in a code block). Write below this line -->
+The existing implementation is small, deterministic, and already covered by 21 unit tests. Applying Strategy now would increase the number of components without solving a current source of duplication or variation. I therefore kept the production code unchanged.
+
+Before:
+
+```text
+booking.py
+└── can_book()
+    ├── validates time
+    ├── validates duration
+    ├── checks blocked status
+    └── checks overlap
+```
+
+After:
+
+```text
+booking.py
+└── can_book()
+    ├── validates time
+    ├── validates duration
+    ├── checks blocked status
+    └── checks overlap
+```
+
+No source-code refactoring was applied because the additional Strategy abstraction is not justified by the current project size.
 
 ### 4.4 The acceptance criteria still hold
 
 The real output of the same checks, run after the decision:
 
 ```text
-(paste here)
+python -m unittest -v 2>&1 | tee ../evidence/pattern-decision-tests.txt
+test_between_two_bookings (test_booking.BookingTests.test_between_two_bookings) ... ok
+test_blocked_room_is_rejected (test_booking.BookingTests.test_blocked_room_is_rejected) ... ok
+test_contains_existing_booking (test_booking.BookingTests.test_contains_existing_booking) ... ok
+test_empty_existing (test_booking.BookingTests.test_empty_existing) ... ok
+test_end_after_midnight (test_booking.BookingTests.test_end_after_midnight) ... ok
+test_end_at_midnight (test_booking.BookingTests.test_end_at_midnight) ... ok
+test_exactly_two_hours_is_allowed (test_booking.BookingTests.test_exactly_two_hours_is_allowed) ... ok
+test_existing_remains_unchanged (test_booking.BookingTests.test_existing_remains_unchanged) ... ok
+test_identical_booking (test_booking.BookingTests.test_identical_booking) ... ok
+test_inside_existing_booking (test_booking.BookingTests.test_inside_existing_booking) ... ok
+test_one_minute_booking (test_booking.BookingTests.test_one_minute_booking) ... ok
+test_over_two_hours_is_rejected (test_booking.BookingTests.test_over_two_hours_is_rejected) ... ok
+test_overlap_is_rejected (test_booking.BookingTests.test_overlap_is_rejected) ... ok
+test_overlap_second_booking (test_booking.BookingTests.test_overlap_second_booking) ... ok
+test_reversed_time (test_booking.BookingTests.test_reversed_time) ... ok
+test_start_in_past (test_booking.BookingTests.test_start_in_past) ... ok
+test_start_one_minute_after_now (test_booking.BookingTests.test_start_one_minute_after_now) ... ok
+test_starts_now_is_rejected (test_booking.BookingTests.test_starts_now_is_rejected) ... ok
+test_touching_end_is_allowed (test_booking.BookingTests.test_touching_end_is_allowed) ... ok
+test_touching_existing_start (test_booking.BookingTests.test_touching_existing_start) ... ok
+test_zero_duration (test_booking.BookingTests.test_zero_duration) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.000s
+
+OK
 ```
+
 
 ---
 
