@@ -373,19 +373,14 @@ I added an explicit integer-type guard for `start`, `end`, and `now` in `project
 The test that fails before the fix:
 
 ```text
-ERROR: test_R1_non_integer_input_is_rejected (test_booking.RiskMitigationTests.test_R1_non_integer_input_is_rejected)
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File ".../project/test_booking.py", line 157, in test_R1_non_integer_input_is_rejected
-    can_book("700", 760, 600, False, []),
-  File ".../project/booking.py", line 3, in can_book
-    if not (0 <= start < end <= 1440):
-TypeError: '<=' not supported between instances of 'int' and 'str'
+cd ~/se-practice
 
-----------------------------------------------------------------------
-Ran 22 tests in 0.001s
+git diff 5ec1af0 -- \
+  sis-05/project/booking.py \
+  sis-05/project/test_booking.py \
+  > sis-05/evidence/R1-final-diff.txt
 
-FAILED (errors=1)
+cat sis-05/evidence/R1-final-diff.txt
 ```
 
 The reviewed diff:

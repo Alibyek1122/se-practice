@@ -26,4 +26,8 @@ Command: python -m py_compile booking.py test_booking.py
 
 Command: python booking.py
 
-No package installation is required because the project uses only the Python standard library.
+No third-party package installation is required because the project uses only the Python standard library.
+
+## Continuous integration
+
+The repository workflow `.github/workflows/sis-05.yml` runs the unit tests and syntax check for SIS 05.

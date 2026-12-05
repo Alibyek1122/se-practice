@@ -1,5 +1,5 @@
 def can_book(start, end, now, blocked, existing):
-    """Return whether the requested interval can be booked for this room."""
+    """Return False for invalid input types or unavailable booking intervals."""
 
     if not all(type(value) is int for value in (start, end, now)):
         return False
