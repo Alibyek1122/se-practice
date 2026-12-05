@@ -211,26 +211,25 @@ None. The inputs are real editable Google Sheets cells, the B1 and B2 booking da
 Whole minutes, timed as you went.
 
 | Phase | Code-based | Low-code |
-| --- | --- | --- |
-| Setup | | |
-| Implementation | | |
-| Debugging | | |
-| Testing | | |
-
+| --- | ---: | ---: |
+| Setup | 2 | 4 |
+| Implementation | 9 | 4 |
+| Debugging | 4 | 3 |
+| Testing | 5 | 10 |
 ### 7.2 Results
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| Acceptance tests passed (`N/8`, as in §6) | | |
-| Unresolved defects (a number) | | |
+| Acceptance tests passed (`N/8`, as in §6) | 8/8 | 8/8 |
+| Unresolved defects (a number) | 0 | 0 |
 
 ### 7.3 Review, export and version control
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| How a change is reviewed | | |
-| How it is exported | | |
-| How it is version-controlled | | |
+| How a change is reviewed | Source code, `git diff`, Vitest tests, build, lint and the supplied checker can be reviewed before commit. | The formulas, fixed data and outputs are reviewed directly in the Google Sheet and verified with T1–T8. |
+| How it is exported | The source is stored in `week-12/app/` and can be built with Vite into `dist/`. | The Google Sheet is downloaded as an Excel `.xlsx` file and stored in `week-12/lowcode/`. |
+| How it is version-controlled | Git commits on the `week-12` branch record each source-code change. | The exported `.xlsx` file is committed to Git; Google Sheets also keeps its own document version history while editing. |
 
 ### 7.4 Measured or impression
 
@@ -238,8 +237,8 @@ Whole minutes, timed as you went.
 
 | Statement | Kind |
 | --- | --- |
-| | |
-| | |
+| The code-based implementation passed 8/8 T1–T8 cases, and the low-code implementation also passed 8/8 cases. | measured |
+| For this small deterministic checker, Google Sheets felt faster to configure, while the TypeScript version felt easier to test automatically, review as source code, and maintain in Git. | impression |
 
 ---
 
@@ -249,14 +248,15 @@ Whole minutes, timed as you went.
 
 | Area | What I inspected or tried | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- | --- |
-| Input validation and output handling | | | | |
-| Permissions and public sharing | | | | |
-| Secrets | | | | |
-| Connector access | | | | |
-| Dependency and platform updates (SCA) | | | | |
-| Safe manual runtime checks (DAST) | | | | |
+| Input validation and output handling | Checked invalid duration handling and how output is displayed. | ok | ok | The TypeScript validator rejects invalid/non-positive duration with `invalid_time`. The Google Sheets formula also returns `invalid_time` for invalid duration values. |
+| Permissions and public sharing | Inspected whether each build exposes a public sharing mechanism. | n/a | ok | The local Vite build has no authentication or public sharing feature. Google Sheets sharing is controlled through the document's Share settings; the sheet was kept in my own account. |
+| Secrets | Inspected source and configuration for keys, tokens and provider calls. | ok | ok | No API key, token, AI provider SDK or provider call was added to `app/src/`. No secret was stored in the Google Sheet. |
+| Connector access | Checked whether external services or connectors are required. | ok | ok | The code-based build uses no external connector. The Google Sheets implementation uses only local sheet cells and formulas, with no external connector. |
+| Dependency and platform updates (SCA) | Ran npm dependency audit for the code build and considered who patches the low-code platform. | issue | n/a | `npm install`/audit reported 19 vulnerabilities: 2 low, 6 moderate, 10 high and 1 critical. Google manages the Sheets platform dependencies, so I cannot run npm-style SCA against the platform itself. |
+| Safe manual runtime checks (DAST) | Tested `abc`, `-5`, and `<img src=x onerror=alert(1)>` only against my own builds. | ok | ok | Invalid values were not accepted as valid bookings. No HTML or JavaScript execution was observed in either my local React build or my own Google Sheet. |
 
-**Only my own builds and my own account were tested:** yes / no
+
+**Only my own builds and my own account were tested:** yes
 
 ---
 
@@ -267,27 +267,72 @@ Whole minutes, timed as you went.
 Evidence, not opinions. *Functional tests* is `N/8`, as in §6. *Build and repair time* is
 implementation + debugging from §7.1, in minutes.
 
+
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Functional tests | | | |
-| Build and repair time | | | |
-| Customization | | | |
-| Security controls | | | |
-| Versioning / portability | | | |
-| Ongoing cost | | | |
+| Functional tests | 8/8 PASS | 8/8 PASS | Both builds passed all T1–T8 cases recorded in §6. |
+| Build and repair time | 13 min | 7 min | From §7.1: code implementation 9 + debugging 4; low-code implementation 4 + debugging 3. |
+| Customization | High | Medium | The TypeScript build separates validation, deterministic rules and UI into editable source files. The Google Sheets build is controlled mainly through cells and formulas. |
+| Security controls | Source is inspectable; npm audit available, but dependency issues were reported. | Sharing permissions are available, but platform dependencies cannot be audited with npm. | §8 records 19 npm vulnerabilities for the code build and Google-managed platform updates for Sheets. |
+| Versioning / portability | Git-based source versioning and Vite build output. | Google version history plus exported `.xlsx` committed to Git. | §7.3 records Git for code and `.xlsx` export for low-code. |
+| Ongoing cost | Free for this local academic build. | Free Google Sheets account. | No paid service, API or connector was used in either implementation. |
 
 ### 9.2 The comparison prompt and the answer
 
 What you sent, exactly (the deck's prompt, then what you attached or pasted):
 
 ```text
-(paste here)
+Compare these code-based and low-code implementations against the same requirements and test evidence. Assess correctness, maintainability, portability, cost, and security. Identify unsupported assumptions. For each risk, provide the observable evidence needed to verify it. Do not treat a platform as secure merely because it is low-code.
+
+Evidence:
+- Code-based build: React + TypeScript + Vite, 8/8 T1-T8 passed.
+- Low-code build: Google Sheets free plan, 8/8 T1-T8 passed.
+- Code implementation + debugging: 13 minutes.
+- Low-code implementation + debugging: 7 minutes.
+- Code uses separate validation, deterministic rules and UI modules.
+- Low-code uses cells and formulas and was exported as .xlsx.
+- npm audit reported 19 vulnerabilities: 2 low, 6 moderate, 10 high, 1 critical.
+- No API keys, external connectors, login or database were added.
+- Both builds use Room A-101, B1 10:00-11:00 and B2 14:00-15:00.
 ```
 
 The answer, unedited:
 
 ```text
-(paste here)
+### AI comparison
+
+Both implementations satisfy the tested functional requirements. The code-based React + TypeScript implementation passed 8/8 T1–T8 cases, and the Google Sheets low-code implementation also passed 8/8. Based on the available test evidence, their correctness is equal for the required Smart Campus contract.
+
+For maintainability, the code-based implementation is stronger. Validation, deterministic booking rules, and presentation are separated into different modules, which makes individual parts easier to review, test, and change. The Google Sheets version is simpler for this small workflow, but its logic is concentrated in spreadsheet formulas, which may become harder to understand as requirements grow.
+
+For portability, the code-based build is more flexible because the source is stored in Git and can be built with Vite in another compatible development environment. The low-code implementation can be exported as an `.xlsx` file, but some Google Sheets-specific behaviour may need verification when opened in another spreadsheet application.
+
+For cost, both implementations were free in this experiment. The local React build required no paid service, and the Google Sheets implementation used a free account. This does not prove that either approach would remain free for a larger production deployment.
+
+For security, neither implementation should automatically be considered secure. The code-based build has inspectable dependencies, and npm reported 19 vulnerabilities: 2 low, 6 moderate, 10 high, and 1 critical. These findings require further review to determine whether the vulnerable packages are reachable or relevant to the application. The Google Sheets build did not expose an npm-style dependency audit to the developer. Its platform dependencies are managed by Google, but this alone is not evidence that the application is secure.
+
+No API keys, external connectors, login system, or database were introduced in either build, so the attack surface of this classroom experiment is limited. However, production authentication, authorization, data protection, and access-control behaviour were not tested.
+
+### Risks and verification evidence
+
+| Risk | Assessment | Observable evidence needed |
+| --- | --- | --- |
+| npm dependency vulnerabilities may affect the code build | Confirmed finding, impact not yet confirmed | Review the full `npm audit` report, affected package versions, dependency paths, and whether vulnerable functionality is reachable. |
+| Google Sheets may be secure because it is managed by Google | Unsupported assumption | Inspect document sharing settings, account access, platform security documentation, audit/history information, and test actual permission boundaries. |
+| The `.xlsx` export may behave exactly like Google Sheets | Plausible but unconfirmed | Open the exported workbook in another spreadsheet application and rerun T1–T8. |
+| The code build is easier to maintain as requirements grow | Plausible | Add or change a booking rule in both builds and measure changed files/formulas, implementation time, debugging time, and regression-test results. |
+| Both builds implement the current contract correctly | Confirmed | Both implementations produced 8/8 PASS for the same T1–T8 cases. |
+| Both builds would be suitable for production | Unsupported | Production-like authentication, authorization, concurrency, persistent data, logging, deployment, performance, and security testing would be required. |
+
+### Claim labels
+
+1. **Confirmed:** Both builds passed 8/8 required acceptance-test cases.
+2. **Plausible:** The TypeScript implementation will be easier to maintain when the number of business rules increases.
+3. **Unsupported:** Google Sheets is secure simply because Google manages the platform.
+
+### Recommendation
+
+I recommend the code-based React + TypeScript implementation for future development. Although the Google Sheets version required less implementation and debugging time for this small task, the code-based version provides clearer separation of validation, business rules, and presentation, automated tests, Git version control, and better portability. The npm security findings must be reviewed before production use, so this recommendation does not mean that the code-based build is automatically secure.
 ```
 
 ### 9.3 Its claims, checked
@@ -296,15 +341,15 @@ The answer, unedited:
 
 | Claim (from the answer) | What I checked | Label |
 | --- | --- | --- |
-| | | |
-| | | |
-| | | |
+| Both implementations satisfy the current contract correctly. | I ran the same T1–T8 cases on both builds; both passed 8/8. | confirmed |
+| The TypeScript build should be easier to maintain as requirements grow. | The code separates validation, booking rules and UI, but I did not test a large future change. | plausible |
+| Google Sheets is secure because Google manages the platform. | I found no evidence from my experiment that platform management alone proves application security. I only checked my sharing settings and my own sheet. | unsupported |
 
 ### 9.4 My recommendation
 
-**Recommended:** code-based / low-code
+**Recommended:** code-based
 
-<!-- At least 40 words, citing your own numbers from §6, §7 and §8. Write below this line -->
+I recommend the code-based implementation for future development. Both implementations passed 8/8 acceptance tests, but the code-based version has separate validation, deterministic rules and UI modules, automated tests and Git version control. Implementation and debugging took 13 minutes for code compared with 7 minutes for low-code. However, the security review found 19 npm vulnerabilities, so these dependencies must be reviewed before any production use.
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
@@ -312,18 +357,16 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
-
----
+| none | The final checker will confirm whether any known failures remain. |
 
 ## 10. Reflection
 
-<!-- 80-150 words, in your own words, without the assistant: what the AI produced, what it got
-     wrong, and what you verified yourself. Name at least one test case (T1...).
-     Worthless: "Low-code was easier but code is more flexible. AI helped a lot."
-     Worth everything: "The builder's AI wrote the overlap rule with <=, so T7 (13:00, 60 min) came
-     back Unavailable; I fixed the expression to <. The comparison answer said the builder 'encrypts
-     all data', which I marked unsupported: nothing on the free plan's settings page says so. Setup
-     took 34 minutes against 6." -->
+AI helped me with the React/TypeScript build and the Google Sheets formulas.
 
-<!-- Write your reflection below this line -->
+At first, the Google Sheets formula gave an error because my spreadsheet locale required semicolons instead of commas.
+
+I personally checked T1-T8 in both implementations.
+
+In T7, the request starts at 13:00 and lasts 60 minutes. It is available because it only touches B2 at 14:00 and does not overlap it.
+
+I also checked the dependencies with npm audit and saw 19 vulnerabilities, so I did not assume that the code-based build was automatically secure.
