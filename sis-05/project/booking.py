@@ -1,5 +1,9 @@
 def can_book(start, end, now, blocked, existing):
     """Return whether the requested interval can be booked for this room."""
+
+    if not all(type(value) is int for value in (start, end, now)):
+        return False
+
     if not (0 <= start < end <= 1440):
         return False
 

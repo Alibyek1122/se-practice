@@ -147,5 +147,14 @@ class BookingTests(unittest.TestCase):
         self.assertEqual(existing, original)
 
 
+
+class RiskMitigationTests(unittest.TestCase):
+
+    def test_R1_non_integer_input_is_rejected(self):
+        self.assertIs(
+            can_book("700", 760, 600, False, []),
+            False
+        )
+
 if __name__ == "__main__":
     unittest.main()
