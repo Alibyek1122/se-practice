@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alibyek Molshylykh — Кодтан тыс</title>
+  <meta name="description" content="ҚБТУ-дың Ақпараттық жүйелер мамандығы студенті Alibyek Molshylykh-тың портфолиосы: машиналық оқыту, бағдарламалық қамтаманы тестілеу және цифрлық мәдениет жобалары.">
+  <meta name="theme-color" content="#0c1524">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Alibyek Molshylykh — Кодтан тыс">
+  <meta property="og:description" content="ҚБТУ-дың Ақпараттық жүйелер мамандығы студенті Alibyek Molshylykh-тың портфолиосы: машиналық оқыту, бағдарламалық қамтаманы тестілеу және цифрлық мәдениет жобалары.">
+  <meta property="og:locale" content="kk_KZ">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c1524'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23e3a93f' stroke-width='2.5'/%3E%3Cpath d='M16 6v20M6 16h20' stroke='%23e3a93f' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css?v=2">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/locales.js?v=2" defer></script>
+  <script src="js/app.js?v=2" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Негізгі мазмұнға өту</a>
+
+  <div class="progress" aria-hidden="true"><span data-progress></span></div>
+
+  <!-- The night sky seen through the shanyrak: a single canvas drawn by js/app.js -->
+  <canvas class="sky" aria-hidden="true" data-sky></canvas>
+  <div class="lamp" aria-hidden="true" data-lamp></div>
+
+  <header class="site-header" data-header>
+    <a class="brand" href="#home">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text" aria-hidden="true">A·M</span>
+      <span class="sr-only" data-i18n="brand.label">Alibyek Molshylykh — басты бетке</span>
+    </a>
+
+    <nav class="site-nav" id="site-nav" data-i18n-attr="aria-label:nav.label" aria-label="Негізгі навигация">
+      <ul>
+        <li><a href="#home" data-nav data-i18n="nav.home">Басты бет</a></li>
+        <li><a href="#about" data-nav data-i18n="nav.about">Мен туралы</a></li>
+        <li><a href="#learning" data-nav data-i18n="nav.learning">Оқу</a></li>
+        <li><a href="#projects" data-nav data-i18n="nav.projects">Жобалар</a></li>
+        <li><a href="#interests" data-nav data-i18n="nav.interests">Қызығушылықтар</a></li>
+        <li><a href="#goals" data-nav data-i18n="nav.goals">Мақсаттар</a></li>
+        <li><a href="#contact" data-nav data-i18n="nav.contact">Байланыс</a></li>
+      </ul>
+    </nav>
+
+    <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Тілді таңдау">
+      <button type="button" data-lang="kk" lang="kk" aria-pressed="true"><span aria-hidden="true">ҚАЗ</span><span class="sr-only">Қазақша</span></button>
+      <button type="button" data-lang="ru" lang="ru" aria-pressed="false"><span aria-hidden="true">РУС</span><span class="sr-only">Русский</span></button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false"><span aria-hidden="true">ENG</span><span class="sr-only">English</span></button>
+    </div>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+      <span class="sr-only" data-menu-label>Мәзірді ашу</span>
+      <span class="menu-icon" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- HOME — under the shanyrak -->
+    <section class="hero" id="home" aria-labelledby="hero-title" data-section>
+      <div class="hero-inner">
+        <p class="kicker intro-item" style="--i:0" data-i18n="hero.eyebrow">Ақпараттық жүйелер студенті · ҚБТУ</p>
+        <h1 class="hero-name" id="hero-title">
+          <span class="sr-only">Alibyek Molshylykh</span>
+          <span class="hero-first" aria-hidden="true" data-letters>ALIBYEK</span>
+          <span class="hero-last intro-item" style="--i:2" aria-hidden="true">MOLSHYLYKH</span>
+        </h1>
+        <p class="hero-tagline intro-item" style="--i:3"><span class="hero-tagline-code" aria-hidden="true">&lt;/&gt;</span> <span data-i18n="hero.tagline">Кодтан тыс</span></p>
+        <p class="hero-lead intro-item" style="--i:4" data-i18n="hero.lead">Мен ақпарат, адамдар және бағдарламалық қамтама қалай тоғысатынын зерттеймін — және осы түсінікті жұмыс істейтін жүйелерге айналдыратын жобалар жасаймын.</p>
+        <div class="hero-actions intro-item" style="--i:5">
+          <a class="btn btn--primary" href="#projects" data-i18n="hero.ctaProjects">Жобаларды көру</a>
+          <a class="btn btn--ghost" href="https://github.com/Alibyek1122" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="hero.ctaGithub">GitHub профилі</span>
+            <span class="sr-only" data-i18n="a11y.newTab">(жаңа бетте ашылады)</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+      <p class="hero-caption intro-item" style="--i:6" data-i18n="hero.caption">Шаңырақ — киіз үйдің төбесі, үйдің және отбасының символы.</p>
+      <a class="scroll-cue intro-item" style="--i:7" href="#about">
+        <span data-i18n="hero.scroll">Төмен айналдырыңыз</span>
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ABOUT — rising through the crown -->
+    <section class="section about" id="about" aria-labelledby="about-title" data-section>
+      <header class="section-head" data-reveal>
+        <p class="kicker" data-i18n="about.kicker">Мен туралы</p>
+        <h2 id="about-title" data-i18n="about.title" data-scramble>Синтаксистің ғана емес, жүйелердің студенті.</h2>
+      </header>
+      <p class="about-statement" data-words data-i18n="about.statement">Код — тек беткі қабат. Оның астында адамдар, деректер және шешімдер жатыр — мен түсінгім келетін қабат осы.</p>
+      <div class="about-body" data-reveal>
+        <p data-i18n="about.p1">Менің атым — Alibyek Molshylykh. Мен Қазақстан-Британ техникалық университетінде (ҚБТУ) Ақпараттық жүйелер мамандығы бойынша оқимын.</p>
+        <p data-i18n="about.p2">Оқу жұмыстарым машиналық оқыту, бағдарламалық қамтама сапасы және цифрлық мәдениет арасында өрбиді: деректер арқылы сұранысты болжау, командамен бірге банк жүйесін тестілеу және Абайдың әдеби мұрасын вебке жеткізу.</p>
+      </div>
+    </section>
+
+    <!-- LEARNING — the open sky and the technology constellation -->
+    <section class="section learning" id="learning" aria-labelledby="learning-title" data-section>
+      <header class="section-head" data-reveal>
+        <p class="kicker" data-i18n="learning.kicker">Оқу</p>
+        <h2 id="learning-title" data-i18n="learning.title" data-scramble>Өзімде нені қалыптастырып жатырмын</h2>
+      </header>
+
+      <div class="learning-grid">
+        <article class="panel edu-card" data-reveal aria-labelledby="edu-name">
+          <p class="label" data-i18n="learning.eduLabel">Білім</p>
+          <h3 id="edu-name" data-i18n="learning.eduName">Қазақстан-Британ техникалық университеті (ҚБТУ)</h3>
+          <dl class="edu-meta">
+            <div>
+              <dt data-i18n="learning.programLabel">Мамандық</dt>
+              <dd data-i18n="learning.eduProgram">Ақпараттық жүйелер</dd>
+            </div>
+            <div>
+              <dt data-i18n="learning.statusLabel">Мәртебе</dt>
+              <dd data-i18n="learning.eduStatus">Студент</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="panel portfolio-card" data-reveal aria-labelledby="portfolio-title">
+          <h3 id="portfolio-title" data-i18n="learning.portfolioTitle">Оқу портфолиосы</h3>
+          <p data-i18n="learning.portfolioText">Бұл портфолио менің оқуымды тәжірибе арқылы көрсетеді: төмендегі әр жоба оқу барысында қолданған дағдымды, менің үлесімді және пайдаланған құралдарымды сипаттайды.</p>
+        </article>
+
+        <div class="skills" data-reveal>
+          <div class="skills-head">
+            <h3 class="skills-title" data-i18n="learning.skillsTitle">Техникалық дағдылар</h3>
+            <p class="skills-hint" data-i18n="learning.constellationHint">Әр жұлдыз — бір дағды. Топтың үстіне апарсаңыз, оның жұлдыздары жанады.</p>
+          </div>
+          <div class="constellation" aria-hidden="true" data-constellation></div>
+          <ul class="skill-groups">
+            <li class="skill-group" data-group="0">
+              <h4 data-i18n="skills.data">Деректер және машиналық оқыту</h4>
+              <ul class="chips" data-i18n-list="skills.dataItems"><li>Python</li><li>Random Forest</li><li>MLflow</li></ul>
+            </li>
+            <li class="skill-group" data-group="1">
+              <h4 data-i18n="skills.backend">Backend және API</h4>
+              <ul class="chips" data-i18n-list="skills.backendItems"><li>FastAPI</li><li>Python</li></ul>
+            </li>
+            <li class="skill-group" data-group="2">
+              <h4 data-i18n="skills.quality">Сапаны қамтамасыз ету</h4>
+              <ul class="chips" data-i18n-list="skills.qualityItems"><li>Бағдарламалық қамтаманы тестілеу</li><li>QA</li></ul>
+            </li>
+            <li class="skill-group" data-group="3">
+              <h4 data-i18n="skills.web">Веб</h4>
+              <ul class="chips" data-i18n-list="skills.webItems"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section projects" id="projects" aria-labelledby="projects-title" data-section>
+      <header class="section-head" data-reveal>
+        <p class="kicker" data-i18n="projects.kicker">Жобалар</p>
+        <h2 id="projects-title" data-i18n="projects.title" data-scramble>Жобалар көрмесі</h2>
+        <p class="section-intro" data-i18n="projects.intro">Оқу жобалары. Әр карточкада жобаның жеке немесе командалық екені және менің нақты үлесім көрсетілген.</p>
+      </header>
+
+      <form class="search" role="search" novalidate data-search data-reveal>
+        <label class="search-label" for="project-search" data-i18n="search.label">Жобалардан іздеу</label>
+        <div class="search-row">
+          <input class="search-input" id="project-search" name="q" type="search" autocomplete="off" spellcheck="false" aria-describedby="search-hint search-status" data-i18n-attr="placeholder:search.placeholder" placeholder="Мысалы: Python, тестілеу, Абай">
+          <div class="search-actions">
+            <button class="btn btn--primary" type="submit" data-i18n="search.submit">Іздеу</button>
+            <button class="btn btn--ghost" type="button" data-search-clear data-i18n="search.clear">Тазалау</button>
+          </div>
+        </div>
+        <div class="search-meta">
+          <p id="search-hint" data-i18n="search.hint">Сұрау 80 таңбадан аспауы керек.</p>
+          <p class="search-count" aria-hidden="true"><span data-search-count>0</span> / 80</p>
+        </div>
+        <p id="search-status" class="search-status" role="status" aria-live="polite" data-search-status></p>
+      </form>
+
+      <ul class="project-list">
+        <li class="project" data-project="p1" data-type="team" data-reveal>
+          <article class="project-card" aria-labelledby="p1-title" data-spotlight>
+            <div class="project-aside">
+              <svg class="emblem emblem--forecast" viewBox="0 0 200 140" aria-hidden="true" focusable="false">
+                <path class="e-grid" d="M16 120H184M16 90H184M16 60H184M16 30H184"/>
+                <rect class="e-bar" x="22" y="96" width="10" height="24"/>
+                <rect class="e-bar" x="38" y="84" width="10" height="36" style="--b:1"/>
+                <rect class="e-bar" x="54" y="90" width="10" height="30" style="--b:2"/>
+                <rect class="e-bar" x="70" y="70" width="10" height="50" style="--b:3"/>
+                <rect class="e-bar" x="86" y="76" width="10" height="44" style="--b:4"/>
+                <rect class="e-bar" x="102" y="58" width="10" height="62" style="--b:5"/>
+                <path class="e-band" d="M120 62L184 20V50Z"/>
+                <path class="e-line" pathLength="1" d="M27 96L43 84L59 90L75 70L91 76L107 58L120 62"/>
+                <path class="e-forecast" d="M120 62L136 50L152 54L168 40L184 35"/>
+                <circle class="e-node" cx="120" cy="62" r="4"/>
+                <circle class="e-ping" cx="120" cy="62" r="4"/>
+              </svg>
+              <span class="badge badge--team" data-i18n="badge.team">Командалық жоба</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title" id="p1-title" data-i18n="p1.title">Өнімге сұранысты болжау</h3>
+              <p class="project-role"><span class="label" data-i18n="label.role">Негізгі рөлім</span> <span class="project-role-value" data-i18n="p1.role">Backend әзірлеу</span></p>
+              <p class="project-summary" data-i18n="p1.summary">Тарихи деректер негізінде өнімге сұранысты Random Forest моделімен болжайтын және нәтижені API арқылы ұсынатын командалық машиналық оқыту жобасы.</p>
+              <p class="label" data-i18n="label.stack">Технологиялар мен тақырыптар</p>
+              <ul class="chips" data-i18n-list="p1.tags"><li>Python</li><li>Машиналық оқыту</li><li>Random Forest</li><li>FastAPI</li><li>MLflow</li><li>Backend</li><li>Командалық жұмыс</li></ul>
+              <button class="details-toggle" type="button" aria-expanded="false" aria-controls="p1-details">
+                <span data-details-label>Толығырақ</span><span class="plus" aria-hidden="true"></span>
+              </button>
+              <div class="project-details" id="p1-details" hidden>
+                <p class="label" data-i18n="label.contribution">Менің үлесім</p>
+                <p data-i18n="p1.contribution">Менің негізгі рөлім — backend әзірлеу: модель болжамдарын API арқылы ұсынатын FastAPI сервисі. Жобаны жалпы команда әзірледі; онда Python, Random Forest және MLflow қолданылды.</p>
+                <a class="text-link" href="https://github.com/Alibyek1122" target="_blank" rel="noopener noreferrer"><span data-i18n="link.github">GitHub-тағы жұмыстар</span> <span class="sr-only" data-i18n="a11y.newTab">(жаңа бетте ашылады)</span><span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <li class="project" data-project="p2" data-type="team" data-reveal>
+          <article class="project-card" aria-labelledby="p2-title" data-spotlight>
+            <div class="project-aside">
+              <svg class="emblem emblem--ledger" viewBox="0 0 200 140" aria-hidden="true" focusable="false">
+                <rect class="e-sheet" x="18" y="14" width="164" height="112" rx="6"/>
+                <path class="e-grid" d="M18 38H182M18 62H182M18 86H182M18 110H182M64 14V126"/>
+                <path class="e-cells" d="M28 26H54M74 26H128M28 50H50M74 50H118M28 74H54M74 74H134M28 98H46M74 98H112"/>
+                <path class="e-check" pathLength="1" d="M150 27l5 5l11-11"/>
+                <path class="e-check" pathLength="1" d="M150 51l5 5l11-11" style="--b:1"/>
+                <path class="e-check" pathLength="1" d="M150 75l5 5l11-11" style="--b:2"/>
+                <path class="e-check" pathLength="1" d="M150 99l5 5l11-11" style="--b:3"/>
+                <rect class="e-scan" x="18" y="14" width="3" height="112"/>
+              </svg>
+              <span class="badge badge--team" data-i18n="badge.team">Командалық жоба</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title" id="p2-title" data-i18n="p2.title">BIS банк жүйесі</h3>
+              <p class="project-role"><span class="label" data-i18n="label.role">Негізгі рөлім</span> <span class="project-role-value" data-i18n="p2.role">Тестілеу және QA · back-office</span></p>
+              <p class="project-summary" data-i18n="p2.summary">Ішкі операцияларға арналған back-office бөлімі бар, командамен әзірленген банктік ақпараттық жүйе.</p>
+              <p class="label" data-i18n="label.stack">Технологиялар мен тақырыптар</p>
+              <ul class="chips" data-i18n-list="p2.tags"><li>Тестілеу</li><li>QA</li><li>Back-office</li><li>Командалық жұмыс</li></ul>
+              <button class="details-toggle" type="button" aria-expanded="false" aria-controls="p2-details">
+                <span data-details-label>Толығырақ</span><span class="plus" aria-hidden="true"></span>
+              </button>
+              <div class="project-details" id="p2-details" hidden>
+                <p class="label" data-i18n="label.contribution">Менің үлесім</p>
+                <p data-i18n="p2.contribution">Менің үлесім: бағдарламалық қамтаманы тестілеу және сапаны қамтамасыз ету, сондай-ақ back-office әзірлеу тапсырмалары. Жүйенің жалпы бөлігін команда әзірледі.</p>
+                <a class="text-link" href="https://github.com/Alibyek1122" target="_blank" rel="noopener noreferrer"><span data-i18n="link.github">GitHub-тағы жұмыстар</span> <span class="sr-only" data-i18n="a11y.newTab">(жаңа бетте ашылады)</span><span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <li class="project" data-project="p3" data-type="individual" data-reveal>
+          <article class="project-card" aria-labelledby="p3-title" data-spotlight>
+            <div class="project-aside">
+              <svg class="emblem emblem--ornament" viewBox="0 0 200 140" aria-hidden="true" focusable="false">
+                <path class="e-horn" pathLength="1" d="M100 116C100 86 98 64 80 52C60 39 36 52 42 72C47 89 70 86 69 70C68 61 59 59 55 65"/>
+                <path class="e-horn" pathLength="1" d="M100 116C100 86 102 64 120 52C140 39 164 52 158 72C153 89 130 86 131 70C132 61 141 59 145 65"/>
+                <path class="e-horn e-horn--thin" pathLength="1" d="M100 116L88 128M100 116L112 128M100 30V44"/>
+                <circle class="e-dot" cx="100" cy="24" r="3"/>
+                <circle class="e-dot" cx="76" cy="120" r="2.5" style="--b:1"/>
+                <circle class="e-dot" cx="124" cy="120" r="2.5" style="--b:2"/>
+              </svg>
+              <span class="badge badge--individual" data-i18n="badge.individual">Жеке жоба</span>
+            </div>
+            <div class="project-body">
+              <h3 class="project-title" id="p3-title" data-i18n="p3.title">Abay Digital Experience</h3>
+              <p class="project-role"><span class="label" data-i18n="label.role">Негізгі рөлім</span> <span class="project-role-value" data-i18n="p3.role">Сайтты толық жасау</span></p>
+              <p class="project-summary" data-i18n="p3.summary">Абай Құнанбайұлы және оның әдеби шығармалары туралы білім беретін веб-сайт.</p>
+              <p class="label" data-i18n="label.stack">Технологиялар мен тақырыптар</p>
+              <ul class="chips" data-i18n-list="p3.tags"><li>Веб</li><li>Білім беру</li><li>Қазақ әдебиеті</li><li>Абай</li></ul>
+              <button class="details-toggle" type="button" aria-expanded="false" aria-controls="p3-details">
+                <span data-details-label>Толығырақ</span><span class="plus" aria-hidden="true"></span>
+              </button>
+              <div class="project-details" id="p3-details" hidden>
+                <p class="label" data-i18n="label.contribution">Менің үлесім</p>
+                <p data-i18n="p3.contribution">Абайдың өмірі мен шығармашылығын цифрлық форматта таныстыратын білім беру сайтын жасау.</p>
+                <a class="text-link" href="https://github.com/Alibyek1122" target="_blank" rel="noopener noreferrer"><span data-i18n="link.github">GitHub-тағы жұмыстар</span> <span class="sr-only" data-i18n="a11y.newTab">(жаңа бетте ашылады)</span><span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <!-- INTERESTS -->
+    <section class="section interests" id="interests" aria-labelledby="interests-title" data-section>
+      <header class="section-head" data-reveal>
+        <p class="kicker" data-i18n="interests.kicker">Қызығушылықтар</p>
+        <h2 id="interests-title" data-i18n="interests.title" data-scramble>Мені не қызықтырады</h2>
+        <p class="section-intro" data-i18n="interests.intro">Жобаларымнан туындайтын бағыттар.</p>
+      </header>
+      <ul class="interest-list">
+        <li class="interest" data-reveal data-spotlight>
+          <h3 data-i18n="i1.title">Машиналық оқыту және деректер</h3>
+          <p data-i18n="i1.text">Деректерден заңдылық тауып, оларды пайдалы болжамдарға айналдыру.</p>
+        </li>
+        <li class="interest" data-reveal data-spotlight>
+          <h3 data-i18n="i2.title">Бағдарламалық қамтама сапасы</h3>
+          <p data-i18n="i2.text">Жүйенің шын мәнінде дұрыс жұмыс істейтінін тексеру — сенімді бағдарламалық қамтаманың негізі.</p>
+        </li>
+        <li class="interest" data-reveal data-spotlight>
+          <h3 data-i18n="i3.title">Қазақ әдебиеті және Абай</h3>
+          <p data-i18n="i3.text">Классикалық мұраны жаңа цифрлық аудиторияға жақындату.</p>
+        </li>
+        <li class="interest" data-reveal data-spotlight>
+          <h3 data-i18n="i4.title">Цифрлық дизайн және веб</h3>
+          <p data-i18n="i4.text">Ақпаратты түсінікті әрі есте қаларлық интерфейстерге айналдыру.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- GOALS — the horizon brightens -->
+    <section class="section goals" id="goals" aria-labelledby="goals-title" data-section>
+      <header class="section-head" data-reveal>
+        <p class="kicker" data-i18n="goals.kicker">Мақсаттар</p>
+        <h2 id="goals-title" data-i18n="goals.title" data-scramble>Алдағы көкжиек</h2>
+        <p class="section-intro" data-i18n="goals.intro">Кәсіби бағыттарым.</p>
+      </header>
+      <ul class="goal-list" data-reveal>
+        <li class="goal">
+          <h3 data-i18n="g1.title">Машиналық оқытуды тереңдету</h3>
+          <p data-i18n="g1.text">Оқу модельдерінен сенімді, жақсы бақыланатын ML жүйелеріне көшу.</p>
+        </li>
+        <li class="goal">
+          <h3 data-i18n="g2.title">Сапаны бағдарламаға енгізу</h3>
+          <p data-i18n="g2.text">Тестілеу мен QA-ны инженерлік жұмысымның негізгі бөлігі ретінде сақтау.</p>
+        </li>
+        <li class="goal">
+          <h3 data-i18n="g3.title">Цифрлық мәдениетті дамыту</h3>
+          <p data-i18n="g3.text">Технологияны қазақ мұрасы мен білімін қолжетімді ету үшін пайдалану.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CONTACT — dawn -->
+    <section class="section contact" id="contact" aria-labelledby="contact-title" data-section>
+      <header class="section-head" data-reveal>
+        <p class="kicker" data-i18n="contact.kicker">Байланыс</p>
+        <h2 id="contact-title" data-i18n="contact.title" data-scramble>GitHub арқылы байланысайық</h2>
+      </header>
+      <div class="contact-grid">
+        <div class="contact-main" data-reveal>
+          <p class="contact-text" data-i18n="contact.text">Жұмыстарымды көрудің және маған хабарласудың ең жақсы жолы — GitHub профилім.</p>
+          <a class="github-link" href="https://github.com/Alibyek1122" target="_blank" rel="noopener noreferrer" data-magnetic>
+            <span class="github-link-text">github.com/<wbr>Alibyek1122</span>
+            <span class="sr-only" data-i18n="a11y.newTab">(жаңа бетте ашылады)</span>
+            <span class="github-link-arrow" aria-hidden="true">↗</span>
+          </a>
+          <p class="contact-dawn" data-i18n="contact.dawn">Түн таңмен аяқталады — келесі жоба да солай басталады.</p>
+        </div>
+        <aside class="panel privacy" aria-labelledby="privacy-title" data-reveal>
+          <h3 id="privacy-title" data-i18n="privacy.title">Құпиялылық туралы мәлімдеме</h3>
+          <p data-i18n="privacy.text">Бұл сайт cookie файлдарын, аналитиканы, бақылау құралдарын немесе деректерді сыртқа жіберетін формаларды пайдаланбайды. Тек таңдаған тіліңіз браузеріңіздің жергілікті жадында (localStorage) сақталады. Жобаларды іздеу толығымен осы бетте орындалады. Мұнда жеке құжаттар, телефон нөмірлері, мекенжайлар немесе бағалар жарияланбайды.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Alibyek Molshylykh</p>
+    <p data-i18n="footer.note">Таза HTML, CSS және JavaScript арқылы жасалған.</p>
+    <a href="#home" data-i18n="footer.top">Жоғарыға оралу</a>
+  </footer>
+</body>
+</html>

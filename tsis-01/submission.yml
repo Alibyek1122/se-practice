@@ -1,0 +1,64 @@
+# tsis-01/submission.yml — your declaration for the TSIS (the brief's 04_Demo.txt, as facts).
+#
+# Facts only. Every explanation goes in report.md; nothing here repeats prose.
+# NO CREDENTIALS of any kind: no passwords, no test accounts. A login is shown at the defence.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+assignment: "tsis-01"           # do not edit
+
+student:
+  name: "Alibyek Molshylykh"
+  student_id: 24B030054                  # e.g. 00X000000  (here only: never on the website)
+  group: Monday 16:00-19:00                       # your group code, as in the timetable
+  github: "Alibyek1122"
+
+assistant:
+  tool:   ChatGPT                      # the vibe-coding platform or assistant, e.g. Bolt.new, Lovable, Cursor
+  model:   GPT-6.1 Terra and GPT-6 Luna                     # exactly as in report.md section 1, or: not displayed
+
+site:                           # exactly as in report.md section 9.1
+  url: "https://alibyek.great-site.net/"
+  final_commit: "4775a16669d556f7973113fb33419074cead485d"
+  release_tag: "tsis-01-release"
+  launch_date: "2026-12-08"
+  languages: [kk, ru, en]
+  authentication: none
+
+counts:                         # the checker prints these under --json "measured"
+  functional_requirements: 9
+  nonfunctional_requirements: 7
+  user_stories: 7
+  acceptance_criteria: 9
+  tests: 15
+  tests_passed: 15
+  exchanges: 1
+
+checker:                        # from your LAST run of python tests/check_tsis.py
+  pass: 25
+  fail: 1
+  error: 0
+  commit: "4775a16"
+                                # (normally the commit just before you commit this file — that is fine)
+  known_fails: [A1]
+
+review_findings:
+  - "NFR-07: js/locales.js has 112 matching keys per language; shared dictionaries retained - accepted"
+  - "FR-07: js/app.js renders search text via textContent and validates input - accepted; JS-disabled fallback remains unresolved"
+  - "NFR-06: Lighthouse performance increased from 43 to 72; target 85 remains unmet - accepted optimization"
+  - "FR-04: team project and Backend role corrected in b73a2ca - corrected"
+
+honesty:
+  free_plans_only:     yes         # yes | no   no subscription, host or domain was bought
+  content_truthful:    yes         # yes | no   every fact about me on the site is true
+  no_private_data_published:  yes  # yes | no   no student ID, address, phone, grades or documents
+  permissions_obtained:   yes      # yes | no   for anything about another person (yes if there is none)
+  translations_reviewed:  yes      # yes | no   I reviewed every language myself
+  runs_unedited:        yes        # yes | no   every prompt, response and result is pasted as it was
+  ai_usage_disclosed:    yes       # yes | no   AI_USAGE.md and ai-evidence.md are complete
