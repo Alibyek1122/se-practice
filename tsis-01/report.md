@@ -106,9 +106,9 @@ Record only actual push dates and hashes. These rows describe planned changes, n
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements |  |  |  | Planned: approve baseline, stories, backlog and privacy; open PR. |
-| CP2 Design |  |  |  | Planned: add design and architecture. |
-| CP3 Prototype |  |  |  | Planned: preserve exact prompt and first output. |
+| CP1 Requirements | 2026-12-07 | ba3a6649c4c402b9f47c02cbfcc57cb8b7d78979 | Which website should be created? | Added requirements, user stories, backlog and privacy decisions. |
+| CP2 Design | 2026-12-07 | 8ca0556662f4a94dc9213b3ba158f9ae9501df12 | How should the website be designed? | Added sitemap, desktop and mobile wireframes, UML diagrams and architecture. |
+| CP3 Prototype | 2026-12-07 | 65136ba5ed6804c83c22b10bcfc09706151f3954 | How to preserve the initial v0 output? | Added the original v0 website source without modifying it. |
 | CP4 Quality |  |  |  | Planned: complete languages, tests and review. |
 | CP5 Launch |  |  |  | Planned: deploy, tag, evidence and reflection. |
 
@@ -220,12 +220,137 @@ Portfolio (index.html)
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** 65136ba5ed6804c83c22b10bcfc09706151f3954
 
 The exact initial prompt:
 
 ```text
-(paste here)
+Act as a world-class creative director, award-winning web designer, motion designer, UX specialist, and senior frontend engineer.
+
+# PROJECT: ALIBYEK — BEYOND THE CODE
+
+Create an extraordinary personal portfolio website for Alibyek Molshylykh, an Information Systems student at KBTU.
+
+## Creative direction
+
+I do not want an ordinary student portfolio or a generic AI-generated website.
+
+Create an immersive, cinematic digital experience that makes visitors say "WOW."
+
+You have creative freedom to independently invent an original visual identity, artistic direction, typography, layouts, transitions, and interactive experiences.
+
+Surprise me with creative ideas that I would not normally think of.
+
+Consider cinematic introductions, interactive typography, scroll-driven storytelling, cursor-responsive elements, creative project reveals, depth effects, and beautiful micro-interactions.
+
+Do not simply combine random animations. Create one coherent, meaningful visual experience.
+
+Make the website feel premium, futuristic, elegant, memorable, and professionally designed.
+
+## Website structure
+
+Create a single-page portfolio with the following sections:
+
+- Home: memorable introduction and hero experience.
+- About Me: personal and academic background.
+- Learning: education, learning portfolio and technical skills.
+- Projects: interactive project showcase.
+- Interests: hobbies and interests.
+- Goals: future professional aspirations.
+- Contact: GitHub profile and privacy statement.
+
+Use internal anchor navigation and a responsive mobile menu.
+
+## Project content
+
+The portfolio may showcase these academic projects, subject to the author's approval:
+
+1. Product Demand Forecasting — machine learning, Python, Random Forest, FastAPI and MLflow.
+2. BIS Banking System — software testing, quality assurance and back-office development contributions in a team project.
+3. Abay Digital Experience — an educational website about Abay and his literary works.
+
+Clearly distinguish individual contributions from team projects.
+
+GitHub profile: https://github.com/Alibyek1122
+
+Do not invent achievements, qualifications, previous schools, employment experience, statistics or personal information. Omit unconfirmed facts.
+
+## Interactive functionality
+
+- Complete Kazakh, Russian and English language switching.
+- Default language: Kazakh.
+- Language switching must preserve the current section and project search input.
+- Remember the selected language using localStorage, with graceful fallback.
+- Provide a local project search form.
+- Validate empty queries and queries longer than 80 characters.
+- Display translated validation and no-results messages.
+- Allow users to clear search and restore all projects.
+- Include accessible navigation and keyboard interactions.
+- Provide reduced-motion support.
+
+## Strict technical requirements
+
+This website will be hosted on InfinityFree.
+
+Use ONLY:
+- Semantic HTML5.
+- CSS3.
+- Vanilla JavaScript.
+
+Do not use Next.js, React, TypeScript, Tailwind, Node.js, server-side rendering, backend services, databases, paid APIs or external animation libraries.
+
+The website must run directly on static hosting without a build process.
+
+Separate the layout, styles, application logic and translated content into maintainable files.
+
+Suggested structure:
+
+index.html
+css/styles.css
+js/app.js
+js/locales.js
+README.md
+AGENTS.md
+
+README.md and AGENTS.md must describe the project scope, commands, conventions and acceptance criteria.
+
+## Internationalization
+
+Translate all visible content, navigation, buttons, accessibility labels, search messages, page title and metadata into Kazakh, Russian and English.
+
+Use UTF-8 and dynamically update the HTML lang attribute.
+
+## Accessibility and performance
+
+- Fully responsive at 360px, 768px and 1440px.
+- No horizontal overflow.
+- Visible keyboard focus.
+- Accessible contrast.
+- Respect prefers-reduced-motion.
+- No excessive CPU or GPU usage.
+- Target Lighthouse mobile performance of at least 85.
+- Use original CSS graphics and system fonts.
+- Keep the complete source under 25 MB.
+
+## Privacy and security
+
+Never publish student ID, home address, phone number, grades, personal documents, credentials or private information.
+
+Do not use analytics, tracking, cookies or external form submission.
+
+Treat search input as plain text, never executable HTML.
+
+Use GitHub as the external contact method.
+
+## Final instruction
+
+Prioritize originality and exceptional visual quality while respecting every functional and technical requirement.
+
+Do not use a generic template.
+
+Generate the complete first working version of the website, with all source files available for export.
+
+Make this portfolio a distinctive digital experience that visitors remember.
 ```
 
 ### 5.2 Clean-up of the generated code
@@ -235,11 +360,11 @@ looked.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
+| Unused code | JavaScript syntax checks completed without errors. Unused code analysis is still pending. |
+| Placeholder text | Searched for Lorem ipsum, TODO, FIXME, placeholder and coming soon. Only legitimate translated search placeholders and documentation references were found. Nothing removed. |
+| Fabricated claims | Manual verification of personal information and project descriptions is pending. |
+| Exposed secrets | Searched for API keys, passwords, secrets and tokens. Only a CSS design token reference was found. No credentials identified by this search. |
+| Unnecessary packages | Inspected the file inventory. No package manifests or node_modules were found. No packages removed. |
 
 ---
 
