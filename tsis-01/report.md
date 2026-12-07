@@ -164,52 +164,57 @@ Proposed: link to the author’s verified public GitHub profile. Do not publish 
 
 ## 4. Task 3 — software design and UML
 
+> Draft for review: confirm design decisions in your own words before committing. These files describe intended behaviour, not implemented features.
+
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+Portfolio (index.html)
+├── Home (#home) — introduction
+├── About (#about) — biography and background
+├── Learning (#learning) — education and learning portfolio
+├── Projects (#projects) — project cards and local search
+├── Interests (#interests) — hobbies and activities
+├── Goals (#goals) — future plans
+├── Contact (#contact) — GitHub and privacy notice
+└── Shared controls — kk / ru / en, responsive navigation
 ```
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | design/wireframe-desktop.svg |
+| Mobile | design/wireframe-mobile.svg |
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | use-case | design/use-case.puml |
+| Structure | component | design/component.puml |
 
 ### 4.3 Architecture
 
-| | |
+|  |  |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | One semantic HTML page with header, main sections, project search and footer; CSS and JavaScript are separate. |
+| Navigation | Internal anchor links retain the section hash; responsive menu exposes the same links on mobile. |
+| Language switching | Three locale files or objects share identical keys; JavaScript updates text, labels, messages, document title, description and html lang without changing the current section or search input. Rerender search results in the new language. |
+| Storage | Static files on InfinityFree. Keep selected language in localStorage when permitted; fall back to default Kazakh if unavailable. Search queries stay in memory; no backend or tracking. |
 
 ### 4.4 Design decisions
 
-At least two.
-
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Static HTML, CSS and JS | React and server application | Easier deployment and defence; manually manage UI state. |
+| 2 | Single page with shared locale dictionaries | Three separate language pages | Consistent layout and less duplication; JavaScript needed for language changes. |
+| 3 | CSS motion with reduced-motion support | Heavy 3D scene and animation libraries | Better mobile performance and accessibility; fewer complex 3D effects. |
+| 4 | Local project search and GitHub contact link | Server-side search and contact form | No visitor data collected and no backend security burden; no direct messaging on the website. |
 
 ### 4.5 Reused components
 
-A template, a CSS framework, an icon set, a font, a library. Write `none` in the first cell if there
-is none.
-
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
-
----
+| none | No third-party template, library, font or icon pack planned; system fonts and original CSS shapes only. | Not applicable; update if implementation reuses components. |
 
 ## 5. Task 4 — vibe-coded implementation
 

@@ -1,0 +1,26 @@
+@startuml
+left to right direction
+actor Visitor
+rectangle "Personal Portfolio" {
+  usecase "Read biography and learning" as U1
+  usecase "Browse projects" as U2
+  usecase "Switch language" as U3
+  usecase "Navigate sections" as U4
+  usecase "Search projects" as U5
+  usecase "Read privacy notice" as U6
+  usecase "Open public GitHub profile" as U7
+  usecase "Validate search input" as U8
+}
+Visitor --> U1
+Visitor --> U2
+Visitor --> U3
+Visitor --> U4
+Visitor --> U5
+Visitor --> U6
+Visitor --> U7
+U5 ..> U8 : <<include>>
+note bottom of U3
+  Preserve current section;
+  update labels and metadata.
+end note
+@enduml

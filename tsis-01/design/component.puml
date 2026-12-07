@@ -1,0 +1,24 @@
+@startuml
+skinparam componentStyle rectangle
+actor Visitor
+node "Browser" {
+  component "Semantic HTML / UI" as UI
+  component "CSS / responsive motion" as CSS
+  component "JavaScript controller" as JS
+  component "kk / ru / en locale data" as LOCALE
+  component "Local project search" as SEARCH
+  database "localStorage (language only)" as STORAGE
+  UI ..> CSS : styles
+  UI --> JS : UI events
+  JS --> UI : update text and state
+  JS --> LOCALE : read translations
+  JS --> SEARCH : filter approved data
+  SEARCH --> LOCALE : localized projects
+  JS --> STORAGE : optional preference
+}
+node "InfinityFree HTTPS" as HOST
+cloud "Public GitHub profile" as GH
+Visitor --> UI
+HOST --> UI : static HTML, CSS, JS, locales
+UI --> GH : external link
+@enduml
