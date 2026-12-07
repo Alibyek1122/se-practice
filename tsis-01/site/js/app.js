@@ -77,8 +77,24 @@
     if (el && value) el.setAttribute('content', value);
   }
 
+  /* Write only when the value differs: on first load the Kazakh HTML already
+     matches the locale, so boot no longer rewrites ~150 nodes and re-lays out the page. */
+  function setText(el, value) {
+    if (el.textContent !== value) el.textContent = value;
+  }
+
+  function setAttr(el, name, value) {
+    if (el.getAttribute(name) !== value) el.setAttribute(name, value);
+  }
+
   function renderList(listEl, items) {
     if (!Array.isArray(items)) return;
+    var current = listEl.children;
+    var same = current.length === items.length;
+    for (var i = 0; same && i < items.length; i++) {
+      if (current[i].textContent !== String(items[i])) same = false;
+    }
+    if (same) return;
     var fragment = document.createDocumentFragment();
     items.forEach(function (item) {
       var li = document.createElement('li');
@@ -99,13 +115,13 @@
     setMetaContent('meta[property="og:locale"]', meta.ogLocale);
 
     $$('[data-i18n]').forEach(function (el) {
-      el.textContent = t(el.getAttribute('data-i18n'));
+      setText(el, t(el.getAttribute('data-i18n')));
     });
 
     $$('[data-i18n-attr]').forEach(function (el) {
       el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
         var parts = pair.split(':');
-        if (parts.length === 2) el.setAttribute(parts[0].trim(), t(parts[1].trim()));
+        if (parts.length === 2) setAttr(el, parts[0].trim(), t(parts[1].trim()));
       });
     });
 
@@ -114,7 +130,7 @@
     });
 
     $$('[data-lang]').forEach(function (button) {
-      button.setAttribute('aria-pressed', String(button.getAttribute('data-lang') === state.lang));
+      setAttr(button, 'aria-pressed', String(button.getAttribute('data-lang') === state.lang));
     });
 
     updateMenuLabel();
@@ -157,6 +173,7 @@
       skyPulse();
     }
     measureLetters();
+    measureLayout();
     updateScroll();
   }
 
@@ -265,6 +282,10 @@
     var start = performance.now();
     var lastPaint = 0;
     var settle = letters.map(function (span, index) { return 450 + index * 110; });
+    // Pin each slot to its final glyph width while random glyphs flicker through,
+    // so the name doesn't reflow every 50 ms (Lighthouse logged these as layout shifts).
+    var widths = letters.map(function (span) { return span.getBoundingClientRect().width; });
+    letters.forEach(function (span, index) { span.style.width = widths[index] + 'px'; });
 
     function frame(now) {
       var elapsed = now - start;
@@ -274,7 +295,10 @@
       letters.forEach(function (span, index) {
         var finalChar = span.getAttribute('data-char');
         if (elapsed >= settle[index]) {
-          if (span.textContent !== finalChar) span.textContent = finalChar;
+          if (span.textContent !== finalChar) {
+            span.textContent = finalChar;
+            span.style.width = '';
+          }
         } else {
           done = false;
           if (paint) span.textContent = randomGlyph();
@@ -293,13 +317,21 @@
       var center = letterCenters[index];
       if (!center) return;
       var distance = Math.hypot(pointerX - center.x, pageY - center.y);
-      var lift = clamp(1 - distance / 240, 0, 1);
-      span.style.setProperty('--lift', lift.toFixed(3));
+      var lift = clamp(1 - distance / 240, 0, 1).toFixed(2);
+      // Skip the style write (and the recalc it triggers) when nothing changed,
+      // e.g. every frame the cursor is far from the name.
+      if (span.__lift === lift) return;
+      span.__lift = lift;
+      span.style.setProperty('--lift', lift);
     });
   }
 
   function resetLetters() {
-    letters.forEach(function (span) { span.style.setProperty('--lift', '0'); });
+    letters.forEach(function (span) {
+      if (span.__lift === '0.00') return;
+      span.__lift = '0.00';
+      span.style.setProperty('--lift', '0');
+    });
   }
 
   /* =========================================================
@@ -324,7 +356,8 @@
     rise: 0, riseT: 0, dawn: 0, dawnT: 0,
     tiltX: 0, tiltZ: 0, tiltXT: 0, tiltZT: 0,
     lx: 0, ly: 0, lxT: 0, lyT: 0, lightOn: 0, lightOnT: 0,
-    raf: 0, timer: 0, hidden: false
+    raf: 0, timer: 0, hidden: false,
+    cache: null, cacheCtx: null, cacheValid: false
   };
 
   function seeded(seed) {
@@ -344,6 +377,7 @@
     sky.canvas.width = Math.round(sky.w * sky.dpr);
     sky.canvas.height = Math.round(sky.h * sky.dpr);
     sky.ctx.setTransform(sky.dpr, 0, 0, sky.dpr, 0, 0);
+    sky.cacheValid = false;
     sky.spokes = sky.low ? 40 : 64;
     sky.cx = sky.w * (sky.wide ? 0.7 : 0.5);
     sky.cy = sky.h * (sky.wide ? 0.47 : 0.3);
@@ -686,7 +720,32 @@
       Math.abs(sky.lightOn - sky.lightOnT) < 0.005;
   }
 
-  function drawSky(now) {
+  function drawCrown(ctx, pose, feltAlpha, crownAlpha) {
+    drawFelt(ctx, pose, feltAlpha);
+    drawSpokes(ctx, pose, crownAlpha);
+    drawArches(ctx, pose, crownAlpha);
+    drawRing(ctx, pose, crownAlpha);
+    drawTundik(ctx, pose, crownAlpha);
+  }
+
+  function crownLayer() {
+    if (!sky.cache) {
+      sky.cache = document.createElement('canvas');
+      sky.cacheCtx = sky.cache.getContext('2d');
+    }
+    if (sky.cache.width !== sky.canvas.width || sky.cache.height !== sky.canvas.height) {
+      sky.cache.width = sky.canvas.width;
+      sky.cache.height = sky.canvas.height;
+      sky.cacheValid = false;
+    }
+    sky.cacheCtx.setTransform(sky.dpr, 0, 0, sky.dpr, 0, 0);
+    return sky.cacheCtx;
+  }
+
+  /* useCache: the crown is perfectly still (only the stars twinkle), so its
+     ~200 spokes, arches and rings are rasterised once into an offscreen layer
+     and blitted on each twinkle frame instead of being re-stroked 9 times a second. */
+  function drawSky(now, useCache) {
     var ctx = sky.ctx;
     var rise = easeInOut(sky.rise);
     var introSpin = (1 - easeOut(sky.intro)) * -0.5;
@@ -708,12 +767,19 @@
     drawMeteor(ctx, now);
     drawDawn(ctx);
     if (crownAlpha > 0.01) {
-      drawFelt(ctx, pose, feltAlpha * base);
-      drawSpokes(ctx, pose, crownAlpha);
-      drawArches(ctx, pose, crownAlpha);
-      drawRing(ctx, pose, crownAlpha);
-      drawTundik(ctx, pose, crownAlpha);
+      if (useCache) {
+        if (!sky.cacheValid) {
+          var layer = crownLayer();
+          layer.clearRect(0, 0, sky.w, sky.h);
+          drawCrown(layer, pose, feltAlpha * base, crownAlpha);
+          sky.cacheValid = true;
+        }
+        ctx.drawImage(sky.cache, 0, 0, sky.w, sky.h);
+      } else {
+        drawCrown(ctx, pose, feltAlpha * base, crownAlpha);
+      }
     }
+    if (!useCache) sky.cacheValid = false;
     drawPulse(ctx, pose, now, crownAlpha);
   }
 
@@ -721,8 +787,10 @@
     sky.raf = 0;
     if (sky.hidden) return;
     var settled = stepSky(now);
-    drawSky(now);
     var busy = !settled || sky.intro < 1 || sky.pulseStart >= 0 || sky.meteor;
+    // Note: every input that moves the crown (scroll, pointer, intro, pulse) makes the
+    // frame "busy", which draws live and invalidates the layer.
+    drawSky(now, !busy && !sky.low && !reducedMotion());
     if (busy && !reducedMotion()) {
       requestSky();
     } else if (!sky.low && !reducedMotion()) {
@@ -1028,16 +1096,40 @@
     updateStatementWords();
   }
 
-  function updateStatementWords() {
+  /* Layout metrics are read once here (on load, resize, language change and
+     whenever the page height changes) instead of on every scroll frame. The old
+     handler wrote styles and then read offsetHeight/getBoundingClientRect in the
+     same frame, forcing a synchronous layout ~60 times a second while scrolling. */
+  var layout = { viewport: 0, scrollHeight: 0, heroH: 0, aboutH: 0, goalsTop: 0, statementTop: 0, statementH: 0 };
+  var scrollState = { scrolled: null, pastHero: null, lit: -1 };
+
+  function measureLayout() {
+    var y = window.scrollY;
+    layout.viewport = window.innerHeight;
+    layout.scrollHeight = root.scrollHeight;
+    layout.heroH = hero ? hero.offsetHeight : layout.viewport;
+    layout.aboutH = about ? about.offsetHeight : 0;
+    layout.goalsTop = goals ? goals.getBoundingClientRect().top + y : 0;
+    if (statement) {
+      var rect = statement.getBoundingClientRect();
+      layout.statementTop = rect.top + y;
+      layout.statementH = rect.height;
+    }
+    scrollState.lit = -1;
+  }
+
+  function updateStatementWords(y) {
     if (!statementWords.length) return;
     if (reducedMotion()) {
       statementWords.forEach(function (word) { word.classList.add('is-on'); });
       return;
     }
-    var rect = statement.getBoundingClientRect();
-    var viewport = window.innerHeight;
-    var progress = clamp((viewport * 0.85 - rect.top) / (rect.height + viewport * 0.35), 0, 1);
+    var viewport = layout.viewport;
+    var top = layout.statementTop - y;
+    var progress = clamp((viewport * 0.85 - top) / (layout.statementH + viewport * 0.35), 0, 1);
     var lit = Math.round(progress * statementWords.length);
+    if (lit === scrollState.lit) return;
+    scrollState.lit = lit;
     statementWords.forEach(function (word, index) {
       word.classList.toggle('is-on', index < lit);
     });
@@ -1049,12 +1141,12 @@
       sky.riseT = 0;
       sky.dawnT = 0;
     } else {
-      var riseDistance = (hero ? hero.offsetHeight : window.innerHeight) + (about ? about.offsetHeight * 0.55 : 0);
+      var riseDistance = layout.heroH + layout.aboutH * 0.55;
       sky.riseT = clamp(y / riseDistance, 0, 1);
       if (goals) {
-        var start = goals.offsetTop;
-        var span = Math.max(1, root.scrollHeight - start);
-        sky.dawnT = clamp((y + window.innerHeight - start) / span, 0, 1);
+        var start = layout.goalsTop;
+        var span = Math.max(1, layout.scrollHeight - start);
+        sky.dawnT = clamp((y + layout.viewport - start) / span, 0, 1);
       }
     }
     requestSky();
@@ -1063,11 +1155,19 @@
   function updateScroll() {
     scrollTicking = false;
     var y = window.scrollY;
-    var max = root.scrollHeight - window.innerHeight;
+    var max = layout.scrollHeight - layout.viewport;
     if (progressBar) progressBar.style.transform = 'scaleX(' + (max > 0 ? (y / max).toFixed(4) : 0) + ')';
-    if (header) header.classList.toggle('is-scrolled', y > 8);
-    if (hero) body.classList.toggle('is-past-hero', y > hero.offsetHeight * 0.55);
-    updateStatementWords();
+    var scrolled = y > 8;
+    if (header && scrolled !== scrollState.scrolled) {
+      scrollState.scrolled = scrolled;
+      header.classList.toggle('is-scrolled', scrolled);
+    }
+    var pastHero = y > layout.heroH * 0.55;
+    if (pastHero !== scrollState.pastHero) {
+      scrollState.pastHero = pastHero;
+      body.classList.toggle('is-past-hero', pastHero);
+    }
+    updateStatementWords(y);
     updateSkyTargets(y);
   }
 
@@ -1080,14 +1180,38 @@
     }, { passive: true });
 
     var resizeTimer;
+    var lastW = window.innerWidth;
+    var lastH = window.innerHeight;
     window.addEventListener('resize', function () {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(function () {
-        skyLayout();
+        if (window.innerWidth !== lastW || window.innerHeight !== lastH) {
+          lastW = window.innerWidth;
+          lastH = window.innerHeight;
+          skyLayout();
+        }
         measureLetters();
+        measureLayout();
         updateScroll();
       }, 150);
     });
+
+    /* Page height changes without a resize when details expand, search filters
+       projects, or late layout settles: keep the cached metrics honest. */
+    if ('ResizeObserver' in window) {
+      var remeasureQueued = false;
+      new ResizeObserver(function () {
+        if (remeasureQueued) return;
+        remeasureQueued = true;
+        requestAnimationFrame(function () {
+          remeasureQueued = false;
+          measureLayout();
+          updateScroll();
+        });
+      }).observe(body);
+    }
+    window.addEventListener('load', function () { measureLayout(); updateScroll(); });
+    measureLayout();
 
     if (hero && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
@@ -1118,6 +1242,14 @@
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
     items.forEach(function (el) { observer.observe(el); });
+
+    // Infinite decorative loops (the forecast ping) only run while their card is on screen.
+    var inView = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        entry.target.classList.toggle('is-inview', entry.isIntersecting);
+      });
+    });
+    $$('.project').forEach(function (el) { inView.observe(el); });
   }
 
   /* ---------- Active navigation link ---------- */

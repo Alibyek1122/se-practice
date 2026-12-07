@@ -13,10 +13,10 @@
   <meta property="og:description" content="ҚБТУ-дың Ақпараттық жүйелер мамандығы студенті Alibyek Molshylykh-тың портфолиосы: машиналық оқыту, бағдарламалық қамтаманы тестілеу және цифрлық мәдениет жобалары.">
   <meta property="og:locale" content="kk_KZ">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c1524'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23e3a93f' stroke-width='2.5'/%3E%3Cpath d='M16 6v20M6 16h20' stroke='%23e3a93f' stroke-width='2'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=2">
   <script>document.documentElement.classList.add('js');</script>
-  <script src="js/locales.js" defer></script>
-  <script src="js/app.js" defer></script>
+  <script src="js/locales.js?v=2" defer></script>
+  <script src="js/app.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Негізгі мазмұнға өту</a>
@@ -28,9 +28,10 @@
   <div class="lamp" aria-hidden="true" data-lamp></div>
 
   <header class="site-header" data-header>
-    <a class="brand" href="#home" data-i18n-attr="aria-label:brand.label" aria-label="Alibyek Molshylykh — басты бетке">
+    <a class="brand" href="#home">
       <span class="brand-mark" aria-hidden="true"></span>
       <span class="brand-text" aria-hidden="true">A·M</span>
+      <span class="sr-only" data-i18n="brand.label">Alibyek Molshylykh — басты бетке</span>
     </a>
 
     <nav class="site-nav" id="site-nav" data-i18n-attr="aria-label:nav.label" aria-label="Негізгі навигация">
@@ -46,9 +47,9 @@
     </nav>
 
     <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.label" aria-label="Тілді таңдау">
-      <button type="button" data-lang="kk" lang="kk" aria-label="Қазақша" aria-pressed="true">ҚАЗ</button>
-      <button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">РУС</button>
-      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">ENG</button>
+      <button type="button" data-lang="kk" lang="kk" aria-pressed="true"><span aria-hidden="true">ҚАЗ</span><span class="sr-only">Қазақша</span></button>
+      <button type="button" data-lang="ru" lang="ru" aria-pressed="false"><span aria-hidden="true">РУС</span><span class="sr-only">Русский</span></button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false"><span aria-hidden="true">ENG</span><span class="sr-only">English</span></button>
     </div>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>

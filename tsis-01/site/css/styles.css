@@ -153,9 +153,11 @@ main:focus { outline: none; }
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.6s var(--ease);
-  will-change: transform;
 }
-.lamp.is-on { opacity: 1; }
+/* Promote the 44rem layer only while it is actually following the cursor. */
+.lamp.is-on { opacity: 1; will-change: transform; }
+/* Touch devices never receive pointermove light: don't allocate the layer at all. */
+@media (hover: none) { .lamp { display: none; } }
 
 /* =========================================================
    HEADER & NAVIGATION
@@ -526,6 +528,8 @@ main { position: relative; z-index: 2; }
   transform: translateX(-100%);
   animation: cue 2.4s var(--ease) infinite 2s;
 }
+/* The cue is invisible once the hero is scrolled away: stop the infinite loop. */
+.is-past-hero .scroll-cue-line::after { animation-play-state: paused; }
 @keyframes cue {
   0% { transform: translateX(-100%); }
   55%, 100% { transform: translateX(100%); }
@@ -611,8 +615,10 @@ main { position: relative; z-index: 2; }
   text-wrap: pretty;
   margin-bottom: clamp(3rem, 6vw, 5rem);
 }
+/* Unlit words stay dim but readable: 0.4 felt on ink = 3.3:1, which meets
+   WCAG AA for large text (the statement is never smaller than 28px). */
 .about-statement .w {
-  color: rgba(239, 232, 218, 0.16);
+  color: rgba(239, 232, 218, 0.4);
   transition: color 0.5s var(--ease);
 }
 .about-statement .w.is-on { color: var(--felt); }
@@ -977,7 +983,8 @@ main { position: relative; z-index: 2; }
 .js .e-forecast,
 .js .e-band { transition: opacity 0.8s var(--ease) 1.6s; }
 .js .e-node { transition: opacity 0.4s var(--ease) 1.5s; }
-.js .project.is-visible .e-ping { animation: ping 2.6s var(--ease-out) 2s infinite; }
+/* SVG transforms are not composited: run the endless ping only while the card is on screen. */
+.js .project.is-visible.is-inview .e-ping { animation: ping 2.6s var(--ease-out) 2s infinite; }
 .js .e-check { transition: stroke-dashoffset 0.5s var(--ease-out); transition-delay: calc(0.9s + var(--b, 0) * 0.35s); }
 .js .project.is-visible .e-scan { animation: scan 1.8s var(--ease) 0.4s 1 both; }
 .js .e-horn { transition: stroke-dashoffset 2s var(--ease-out) 0.3s; }
@@ -1154,6 +1161,25 @@ main { position: relative; z-index: 2; }
 }
 .site-footer a { color: var(--felt); text-underline-offset: 0.25em; }
 .site-footer a:hover { color: var(--gold); }
+
+/* =========================================================
+   LOW-POWER DEVICES — same breakpoint as the reduced canvas in app.js.
+   backdrop-filter re-blurs the live canvas on every scroll frame; on
+   phones a slightly denser surface gives the same look for free.
+   ========================================================= */
+@media (max-width: 50rem), (hover: none) {
+  .site-header.is-scrolled,
+  .site-header.is-menu-open {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(12, 21, 36, 0.93);
+  }
+  .panel {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(12, 21, 36, 0.8);
+  }
+}
 
 /* =========================================================
    REDUCED MOTION — everything still, everything visible
