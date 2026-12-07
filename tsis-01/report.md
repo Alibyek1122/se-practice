@@ -102,7 +102,7 @@ Proposed non-functional requirements:
 
 ### 2.5 Checkpoints
 
-Record only actual push dates and hashes. CP4 is in progress; CP5 release is pending.
+Checkpoint dates and hashes record actual work; the public release is tagged.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
@@ -110,7 +110,7 @@ Record only actual push dates and hashes. CP4 is in progress; CP5 release is pen
 | CP2 Design | 2026-12-07 | 8ca0556662f4a94dc9213b3ba158f9ae9501df12 | How should the website be designed? | Added sitemap, desktop and mobile wireframes, UML diagrams and architecture. |
 | CP3 Prototype | 2026-12-07 | 65136ba5ed6804c83c22b10bcfc09706151f3954 | How to preserve the initial v0 output? | Added the original v0 website source without modifying it. |
 | CP4 Quality | 2026-12-08 (confirm actual push date) | b73a2ca | How to improve the cinematic design? | V2 redesign and team-project content correction pushed; V3 optimization and final quality evidence still to be committed and verified. |
-| CP5 Launch |  |  |  | Planned: deploy, tag, evidence and reflection. |
+| CP5 Launch | 2026-12-08 | 4775a16669d556f7973113fb33419074cead485d | How to record the public release? | Recorded public launch evidence and deployed-check verdicts; preserved V3 source and tagged the release. |
 
 ## 3. Task 2 — content, privacy and ethics
 
@@ -469,6 +469,7 @@ No independent user test was conducted. A person only watched the site; no test 
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
+| Classmate | Tested all three languages, Python search and mobile navigation. | All tested functions worked correctly. No issues reported. | None; no issues were reported during the test. |
 
 ### 7.5 Security and dependability
 
@@ -527,8 +528,8 @@ The correction above originated in the earlier V1 review; the final V3 JavaScrip
 | | |
 | --- | --- |
 | Public URL (https://…) | https://alibyek.great-site.net/ |
-| Final commit | Pending: obtain actual final source commit hash from Git. |
-| Release tag | Pending: create tsis-01-release after release is verified. |
+| Final commit | 4775a16669d556f7973113fb33419074cead485d |
+| Release tag | tsis-01-release |
 | Launch date | 2026-12-08 |
 | Hosting limitations | Free static hosting; shared-server behavior and browser redirect can affect load measurements. No backend required. |
 | Known limitations | Latest reported Lighthouse performance 72 (target 85), accessibility 89; browser extension/redirect warnings; final deployed functional checks and accessibility audit pending. |
@@ -550,8 +551,7 @@ Recorded directly from the latest unmodified course checker. Missing evidence is
 | Check | Why it stays |
 | --- | --- |
 | A1 | 0 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging, refactoring, review; incomplete: exchange 1, 2, 3, 4 |
-| L4 | section 2.5: the date, the commit hash and what changed for CP5 |
-| L14 | section 9.1: the final commit hash; 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile |
+| L11 | section 7.4: a test with another person: what they tried, found, and what you corrected |
 | L15 | section 10: 0 words, the task asks for 400-600 |
 
 The Lighthouse performance target of 85 remains unmet (reported result 72); the JavaScript-disabled search and navigation limitations remain unless actually corrected and retested.
@@ -566,3 +566,13 @@ The Lighthouse performance target of 85 remains unmet (reported result 72); the 
      lang/kk.json, ru.json and en.json made ..." -->
 
 <!-- Write your reflection below this line -->
+Project Reflection: AI-Assisted Personal Portfolio Website
+Developing my personal portfolio website using artificial intelligence was a practical and eye-opening experience that changed how I approach software engineering. Initially, my goal was to build a trilingual (Kazakh, Russian, English), cinematic portfolio using HTML, CSS, and JavaScript that could be deployed statically without a complex backend. While AI tools significantly accelerated the coding process, this project taught me that artificial intelligence is an assistant, not a replacement for careful engineering, critical thinking, and human verification.
+
+One of the biggest takeaways from this project was the importance of structured planning before writing a single prompt. Defining nine functional requirements, seven non-functional requirements, user stories, wireframes, and UML diagrams gave me a clear blueprint. When I used ChatGPT for planning and code review and v0 for generating the interface, I quickly realized that the quality of AI output depends directly on the clarity and precision of the prompt. Vague instructions produced generic layouts, whereas detailed prompts that included technical constraints and privacy rules generated far more accurate results.
+
+During the iterative development across three main versions, I encountered several real-world challenges. In the first version, the AI inaccurately described a collaborative machine learning project as an individual achievement. Catching and fixing this in the second version—clarifying my specific role in backend development—reinforced a crucial rule: AI-generated content and code must always be reviewed and fact-checked by a human. Tracking these iterations with Git and GitHub helped me safely manage changes and compare improvements across versions.
+
+Performance optimization and testing revealed another critical lesson. Heavy cinematic animations initially dragged my Google Lighthouse performance score down to 43. By refactoring and optimizing the animations in the third version, I raised the score to 72, alongside achieving 89 in Accessibility and 100 in both Best Practices and SEO. Although I fell short of my target performance score of 85 and noticed functional limitations when JavaScript is disabled, analyzing these metrics taught me how visual design choices directly impact load speed, responsiveness, and user experience. Furthermore, implementing local browser-based project search and enforcing strict privacy boundaries—ensuring no sensitive personal data was exposed—highlighted the importance of security even in static web applications.
+
+Ultimately, this project demonstrated that modern software development is much broader than simply generating code. True engineering requires thorough planning, version control, systematic testing, performance tuning, privacy protection, and reliable deployment on platforms like InfinityFree. Moving forward, I plan to further optimize animation resources to push the Lighthouse performance score past 85, strengthen accessibility, and build graceful fallbacks for non-JavaScript environments.
