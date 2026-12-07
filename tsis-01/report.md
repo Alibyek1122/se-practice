@@ -7,7 +7,7 @@
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
 
-> WORKING DRAFT — AI-generated planning suggestions, not a student-authored baseline. Rewrite the requirements, privacy decisions and design decisions in your own words, confirm the facts and plan before committing. No implementation, tests or publication have been completed.
+> WORKING DRAFT — AI-assisted consolidation of reported evidence, not a final submission. The author must verify the facts, rewrite the requirements, privacy and design decisions in their own words, and complete all pending checks and personal judgements. V1 and V2 have been committed; a V3 archive and public Lighthouse result are available.
 
 ---
 
@@ -15,12 +15,12 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 |  |  |
 | --- | --- |
-| Vibe-coding platform and plan (`free` and its name) | Proposed: v0 by Vercel, free plan only; confirm availability before coding. |
-| Assistant (tool) | v0 for first output (not yet used); ChatGPT for planning assistance. |
-| Exact model (with its version, or `not displayed`) | ChatGPT GPT-6.2 for planning; v0 model to record when first used. |
-| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | Proposed HTML5, CSS3 and vanilla JavaScript; no external dependencies. |
+| Vibe-coding platform and plan (`free` and its name) | v0 by Vercel; confirm actual plan and free-token use before submission. |
+| Assistant (tool) | v0 for initial implementation and subsequent redesign/optimization; ChatGPT for planning, design drafts, static checks and report assistance. |
+| Exact model (with its version, or `not displayed`) | ChatGPT GPT-6.2; v0 exact model not yet verified (record displayed model or not displayed). |
+| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | HTML5, CSS3, vanilla JavaScript, native SVG/Canvas; no build step or package manifest in the inspected V3 archive. |
 | Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh (kk), Russian (ru), English (en). |
-| Hosting (InfinityFree, the subdomain) | InfinityFree free subdomain; actual name and HTTPS URL not yet obtained. |
+| Hosting (InfinityFree, the subdomain) | InfinityFree free subdomain: https://alibyek.great-site.net/ (public Lighthouse result observed). |
 
 ## 2. Task 1 — requirements baseline and Agile plan
 
@@ -102,35 +102,35 @@ Proposed non-functional requirements:
 
 ### 2.5 Checkpoints
 
-Record only actual push dates and hashes. These rows describe planned changes, not completed work.
+Record only actual push dates and hashes. CP4 is in progress; CP5 release is pending.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-07 | ba3a6649c4c402b9f47c02cbfcc57cb8b7d78979 | Which website should be created? | Added requirements, user stories, backlog and privacy decisions. |
 | CP2 Design | 2026-12-07 | 8ca0556662f4a94dc9213b3ba158f9ae9501df12 | How should the website be designed? | Added sitemap, desktop and mobile wireframes, UML diagrams and architecture. |
 | CP3 Prototype | 2026-12-07 | 65136ba5ed6804c83c22b10bcfc09706151f3954 | How to preserve the initial v0 output? | Added the original v0 website source without modifying it. |
-| CP4 Quality |  |  |  | Planned: complete languages, tests and review. |
+| CP4 Quality | 2026-12-08 (confirm actual push date) | b73a2ca | How to improve the cinematic design? | V2 redesign and team-project content correction pushed; V3 optimization and final quality evidence still to be committed and verified. |
 | CP5 Launch |  |  |  | Planned: deploy, tag, evidence and reflection. |
 
 ## 3. Task 2 — content, privacy and ethics
 
 ### 3.1 Content inventory
 
-Language versions do not exist yet. Mark `yes` only when each version actually exists and has been reviewed.
+All three locale dictionaries exist. Mark `yes` only after personally reviewing each content item in each language.
 
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
-| Home / About | not yet | not yet | not yet | Student’s own approved biography; student | Own text, publish only after approval |
-| Education / Learning | not yet | not yet | not yet | Student’s verified KBTU major, school and completed subjects; student | Own factual description; no records or certificates |
-| Projects and skills | not yet | not yet | not yet | Student’s actual work and contributions; student | Own descriptions; external links only after checking access and permission |
-| Interests, hobbies, activities, achievements, goals | not yet | not yet | not yet | Student’s own verified information; student | Own text; omit unconfirmed claims |
-| Contact / privacy | not yet | not yet | not yet | Student’s approved public GitHub link and own privacy notice; student | Own text and verified public link |
-| Navigation, search, validation and metadata | not yet | not yet | not yet | Student-approved original interface text; student | Original text; AI assistance disclosed |
+| Home / About | exists; review pending | exists; review pending | exists; review pending | Student’s own approved biography; student | Own text, publish only after approval |
+| Education / Learning | exists; review pending | exists; review pending | exists; review pending | Student’s verified KBTU major, school and completed subjects; student | Own factual description; no records or certificates |
+| Projects and skills | exists; review pending | exists; review pending | exists; review pending | Student’s actual work and contributions; student | Own descriptions; external links only after checking access and permission |
+| Interests, hobbies, activities, achievements, goals | exists; review pending | exists; review pending | exists; review pending | Student’s own verified information; student | Own text; omit unconfirmed claims |
+| Contact / privacy | exists; review pending | exists; review pending | exists; review pending | Student’s approved public GitHub link and own privacy notice; student | Own text and verified public link |
+| Navigation, search, validation and metadata | exists; review pending | exists; review pending | exists; review pending | Student-approved original interface text; student | Original text; AI assistance disclosed |
 | Decorative CSS shapes | n/a | n/a | n/a | Original design to be created; project author | No third-party assets planned |
 
 ### 3.2 Personal details
 
-Proposed classifications — confirm or change each yourself before CP1. Public means permission to publish is still to be confirmed, not that publication has occurred.
+Original CP1 classifications are retained below. Author must confirm or change them based on the actual released content.
 
 | Detail | Decision | Why |
 | --- | --- | --- |
@@ -362,7 +362,7 @@ looked.
 | --- | --- |
 | Unused code | JavaScript syntax checks completed without errors. Unused code analysis is still pending. |
 | Placeholder text | Searched for Lorem ipsum, TODO, FIXME, placeholder and coming soon. Only legitimate translated search placeholders and documentation references were found. Nothing removed. |
-| Fabricated claims | Manual verification of personal information and project descriptions is pending. |
+| Fabricated claims | The V1 demand forecasting project classification was identified as inaccurate. V3 locale source describes it as a team project and identifies backend development as the author’s primary role. Author must verify remaining claims. |
 | Exposed secrets | Searched for API keys, passwords, secrets and tokens. Only a CSS design token reference was found. No credentials identified by this search. |
 | Unnecessary packages | Inspected the file inventory. No package manifests or node_modules were found. No packages removed. |
 
@@ -372,28 +372,28 @@ looked.
 
 ### 6.1 Essential elements in every language
 
-At least eight rows. **Kind:** `navigation`, `button`, `validation`, `metadata` or `content`: the
-first four each at least once. Use the columns of your three languages.
+The following values were extracted from the V3 archive, `js/locales.js`. Personal linguistic review is still required.
 
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| Home | navigation | Басты бет | Главная | Home |
+| About | navigation | Мен туралы | Обо мне | About |
+| Projects | navigation | Жобалар | Проекты | Projects |
+| View projects | button | Жобаларды көру | Смотреть проекты | View projects |
+| Search | button | Іздеу | Найти | Search |
+| Clear | button | Тазалау | Очистить | Clear |
+| Empty query | validation | Іздеу сұрауын енгізіңіз. | Введите поисковый запрос. | Please enter a search query. |
+| Long query | validation | Сұрау тым ұзын: ең көбі 80 таңба. | Запрос слишком длинный: максимум 80 символов. | Your query is too long: 80 characters maximum. |
+| Page title | metadata | Alibyek Molshylykh — Кодтан тыс | Alibyek Molshylykh — За пределами кода | Alibyek Molshylykh — Beyond the Code |
 
 ### 6.2 Review and encoding
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
-| UTF-8 and Kazakh letters checked on the deployed site | |
+| How I reviewed the translations (and which tools assisted) | v0 generated the locale content. ChatGPT checked dictionary keys and extracted the values above. T03–T04 were reported PASS by the author on V2. Author must record their own wording review and retest V3. |
+| How the switch keeps the visitor on the same page | V3 source: setLanguage calls captureScrollAnchor, translatePage and restoreScrollAnchor. The same HTML page is updated rather than reloaded. localStorage writes are guarded with try/catch. |
+| `lang` attribute per language | V3 locale metadata declares kk, ru, en; translatePage updates root.lang, document.title and metadata. |
+| UTF-8 and Kazakh letters checked on the deployed site | W6 passed in the supplied checker output. Screenshots exist per E2. Author must confirm the final public Kazakh rendering and characters personally. |
 
 ---
 
@@ -401,68 +401,85 @@ first four each at least once. Use the columns of your three languages.
 
 ### 7.1 Traceability
 
-Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
+Author-confirmed acceptance verdicts. FAIL in this traceability table means an acceptance criterion was not fully demonstrated; it does not by itself establish a runtime defect. See the actual executed test environments in section 7.2.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-01, FR-02, FR-03 | T-01 | FAIL |
+| AC-02 | FR-04 | T-02 | FAIL |
+| AC-03 | FR-05 | T-03, T-04 | FAIL |
+| AC-04 | FR-06 | T-05 | FAIL |
+| AC-05 | FR-07 | T-06 | PASS |
+| AC-06 | FR-07 | T-07, T-08 | PASS |
+| AC-07 | FR-07 | T-09, T-10 | PASS |
+| AC-08 | FR-08 | T-11 | FAIL |
+| AC-09 | FR-09 | T-12, T-14 | FAIL |
 
 ### 7.2 Executed tests
 
-At least 12. **Category:** navigation, language switching, responsive layout, links, forms,
-accessibility, browser compatibility, error handling, deployed-site: all nine at least once.
-**Result:** `PASS` or `FAIL`, as observed.
+At least 12, covering all nine categories. T-01–T-14 are the author's reported V2 verdicts, not new tests run by AI. Replace abbreviated observations with actual details and re-run on final V3. T-15 covers public page loading only.
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
+| T-01 | navigation | Navigate to About and Learning. | Requested sections open. | Author reported PASS; detailed observation to confirm. | PASS | V2 local test; author reported (browser/version not recorded) |
+| T-02 | navigation | Inspect descriptions and roles of three projects. | Project descriptions and roles are accurate. | Author reported PASS; detailed observation to confirm. | PASS | V2 local test; author reported (browser/version not recorded) |
+| T-03 | language switching | Switch kk to ru to en. | Selected language appears. | Author reported PASS; detailed observation to confirm. | PASS | V2 local test; author reported (browser/version not recorded) |
+| T-04 | language switching | Change language and refresh. | Selected language remains. | Author reported PASS; detailed observation to confirm. | PASS | V2 local test; author reported (browser/version not recorded) |
+| T-05 | responsive layout | Use menu at 360 px viewport. | Mobile menu is usable. | Author reported PASS; detailed observation to confirm. | PASS | V2 local test; author reported (browser/version not recorded) |
+| T-06 | forms | Search for Python. | Matching projects appear. | Author reported PASS; detailed observation to confirm. | PASS | V2 local test; author reported (browser/version not recorded) |
+| T-07 | error handling | Submit an empty query. | Validation message appears. | Author reported PASS; detailed observation to confirm. | PASS | V2 local test; author reported (browser/version not recorded) |
+| T-08 | error handling | Submit more than 80 characters. | Length validation appears. | Author reported PASS; detailed observation to confirm. | PASS | V2 local test; author reported (browser/version not recorded) |
+| T-09 | forms | Search xyz123. | No-results message appears. | Author reported PASS; detailed observation to confirm. | PASS | V2 local test; author reported (browser/version not recorded) |
+| T-10 | forms | Clear search. | All projects return. | Author reported PASS; detailed observation to confirm. | PASS | V2 local test; author reported (browser/version not recorded) |
+| T-11 | links | Open GitHub profile link. | Intended profile opens. | Author reported PASS; detailed observation to confirm. | PASS | V2 local test; author reported (browser/version not recorded) |
+| T-12 | accessibility | Use Tab to reach controls. | Keyboard focus can reach controls. | Author reported PASS; detailed observation to confirm. | PASS | V2 local test; author reported (browser/version not recorded) |
+| T-13 | browser compatibility | Open site in Chrome and Safari. | Site works in both browsers. | Author reported PASS; detailed observation to confirm. | PASS | V2 local test; author reported (browser/version not recorded) |
+| T-14 | accessibility | Enable reduced-motion preference. | Nonessential motion is reduced. | Author reported PASS; detailed observation to confirm. | PASS | V2 local test; author reported (browser/version not recorded) |
+| T-15 | deployed-site | Open the public HTTPS URL and inspect page load. | Portfolio is displayed on HTTPS. | Author reported site opened; public Lighthouse screenshot shows the English mobile portfolio. Further feature checks pending. | PASS | Public InfinityFree site, Chrome; V3 screenshot reported |
 
 ### 7.3 Automated checks
 
-The tool, what it checked, and its real output or score.
-
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| | | |
+| Original check_tsis.py | Repository and report evidence (provided terminal output before V3 finalization) | 16 PASS, 10 FAIL, 0 ERROR; rerun on final release. |
+| Node.js --check | V3 js/app.js and js/locales.js syntax | Both checks passed in ChatGPT's local analysis environment. |
+| Node.js locale key comparison | V3 kk, ru, en dictionary keys | 112 keys each, identical sets. |
+| Python HTMLParser and file checks | V3 duplicate IDs, internal anchor targets and local stylesheet/script paths | No duplicate IDs, no missing anchors, no missing local assets. |
+| Chrome Lighthouse (public URL) | V2 performance, accessibility, best practices, SEO | 43, 89, 100, 100 (author screenshot). |
+| Chrome Lighthouse (public URL) | V3 performance, accessibility, best practices, SEO | 72, 89, 100, 100 (author screenshot); +29 performance points, target 85 not met. Lighthouse warns of extensions and a redirect; not a controlled comparison. |
+| W3C HTML validator | Final HTML validity | Pending actual run. |
+| axe | Final accessibility scan | Pending actual run. |
 
 ```text
-(paste here)
+PASS: both JS syntax checks
+kk 112 matching keys
+ru 112 matching keys
+en 112 matching keys
+Duplicate IDs: []
+Missing internal anchors: []
+Missing local assets: []
+SUMMARY pass=16 fail=10 error=0   (26 checks; earlier repository run)
 ```
+
+Verify that actual before/after Lighthouse screenshots are saved in evidence/; do not invent evidence filenames.
 
 ### 7.4 Manual user test
 
-With at least one other person. Their role, not their name.
+No independent user test was conducted. A person only watched the site; no test or feedback was recorded.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| | | | |
 
 ### 7.5 Security and dependability
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
+| HTTPS | Observed public HTTPS page; final checks pending | Public Lighthouse screenshot shows https://alibyek.great-site.net/; inspect certificate and HTTP redirect. |
+| Input validation | Implemented; V2 author-reported PASS | V3 runSearch trims input and rejects empty or over-80-character queries; renderSearchStatus uses textContent. Final runtime and no-network checks pending. |
+| Secret handling | Initial scan completed; final audit pending | W2/W3 passed in earlier run; original grep returned only design-token documentation. Recheck V3, Git history and screenshots. |
+| Authentication (`none`, or the threat model) | none | Static portfolio; no account login or database in site design. Hosting credentials must remain private. |
+| Graceful failure | Partial | V3 localStorage wrapper catches exceptions. Verify behavior with JS/storage disabled; default form GET may expose q in URL if JS fails. |
+| Backup of source files | V1 and V2 saved; V3 backup to confirm | Git commits 65136ba and b73a2ca; V3 archive exists. Confirm final commit and release tag. |
 
 ---
 
@@ -470,37 +487,38 @@ With at least one other person. Their role, not their name.
 
 ### 8.1 Context engineering
 
-What the assistant received, instead of a vague prompt.
-
 | Context | How I gave it |
 | --- | --- |
-| Requirements | |
-| Repository map | |
-| Constraints | |
-| Relevant files | |
+| Requirements | The initial v0 prompt included scope, languages, privacy, performance, accessibility and interaction requirements (see §5.1). |
+| Repository map | The prompt specified index.html, css/styles.css, js/app.js, js/locales.js, README.md and AGENTS.md. |
+| Constraints | Static HTML/CSS/JS, InfinityFree, no build dependencies, no private data, three languages, reduced motion. |
+| Relevant files | Original, V2 and V3 ZIP archives were provided to ChatGPT for code inspection; verify what was supplied to the final reviewing agent. |
 
 ### 8.2 The agentic review
 
-The prompt you sent the reviewing agent, exactly. It reviews the code against your requirements,
-security, accessibility and maintainability.
+The exact prompt sent to ChatGPT GPT-6.2 on 2026-12-08:
 
 ```text
-(paste here)
+Review my final V3 personal website source in tundik-optimized.zip against the TSIS requirements and acceptance criteria.
+
+Inspect requirements compliance, functionality, security, privacy, accessibility, performance, internationalization and maintainability.
+
+Identify actual issues and provide specific evidence from the source files. Separate verified findings from assumptions.
+
+Recommend improvements with clear reasons and verification steps. Do not fabricate test results or modify files without explaining the changes.
 ```
 
 ### 8.3 Suggestions and decisions
 
-At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `rejected`.
-
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| 1 | Keep shared three-language dictionaries | accepted | Shared language dictionaries reduce code duplication, simplify maintenance, and keep all three language versions consistent. The review confirmed 112 translation keys per language. | js/locales.js; final V3 review: 112 keys per language |
+| 2 | Keep plain-text search rendering and validation | accepted | Using textContent prevents search input from being interpreted as HTML. Input validation also improves security and prevents invalid search queries. | js/app.js; final review reported textContent and input-validation tests |
+| 3 | Keep mobile rendering optimizations and reduced-motion support | accepted | Mobile rendering optimizations improve performance, while reduced-motion support improves accessibility. Lighthouse performance increased from 43 to 72 without removing the cinematic design. | js/app.js and css/styles.css; V3 Lighthouse performance 72 versus V2 43 |
+| 4 | Correct ML project from individual to team project with actual Backend contribution (earlier review) | corrected | The ML project was completed as a team project, not individually. I corrected the description to accurately represent my Backend contribution and avoid misleading visitors about my responsibilities. | V1 commit 65136ba, site/index.html; V2 commit b73a2ca, site/index.html and site/js/locales.js |
+| 5 | Remove the cinematic canvas entirely (option considered in final review) | rejected | I decided to keep the cinematic canvas because it is an important part of my website's unique visual identity. I preferred optimizing the animations instead of removing them completely, although the performance target of 85 has not yet been reached. | Final review section 9, R05; existing cinematic design retained |
 
----
+The correction above originated in the earlier V1 review; the final V3 JavaScript-disabled fallback findings are not claimed as corrected.
 
 ## 9. Task 8 — deployment and launch
 
@@ -508,34 +526,35 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
-| Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Public URL (https://…) | https://alibyek.great-site.net/ |
+| Final commit | Pending: obtain actual final source commit hash from Git. |
+| Release tag | Pending: create tsis-01-release after release is verified. |
+| Launch date | 2026-12-08 |
+| Hosting limitations | Free static hosting; shared-server behavior and browser redirect can affect load measurements. No backend required. |
+| Known limitations | Latest reported Lighthouse performance 72 (target 85), accessibility 89; browser extension/redirect warnings; final deployed functional checks and accessibility audit pending. |
 
 ### 9.2 Checks on the deployed site
 
-**Result:** `PASS` or `FAIL`, on the public URL.
-
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
-| Every form | | |
-| Mobile layout | | |
+| Every language | PASS | Author confirmed on public V3: All three languages and metadata passed. |
+| Every navigation path | PASS | Author confirmed on public V3: All navigation paths passed. |
+| Every asset (images, fonts, styles) | PASS | Author confirmed on public V3: All page assets passed. |
+| Every form | PASS | Author confirmed on public V3: Search, validation, no-results and clear passed. |
+| Mobile layout | PASS | Author confirmed on public V3: Mobile menu and layout passed. |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
-Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
+Recorded directly from the latest unmodified course checker. Missing evidence is not claimed as completed.
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| A1 | 0 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging, refactoring, review; incomplete: exchange 1, 2, 3, 4 |
+| L4 | section 2.5: the date, the commit hash and what changed for CP5 |
+| L14 | section 9.1: the final commit hash; 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile |
+| L15 | section 10: 0 words, the task asks for 400-600 |
 
----
+The Lighthouse performance target of 85 remains unmet (reported result 72); the JavaScript-disabled search and navigation limitations remain unless actually corrected and retested.
 
 ## 10. Reflection
 
