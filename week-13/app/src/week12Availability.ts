@@ -74,7 +74,7 @@ export function evaluateWeek12Availability(
   if (durationMinutes > 120) {
     return unavailable(
       'too_long',
-      'A booking can last at most 120 minutes.'
+      `${durationMinutes} minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less.`
     );
   }
 
