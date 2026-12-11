@@ -1,33 +1,30 @@
-# Booking Availability Checker
+# SIS 06 - Booking Availability Checker
 
-A small Python project that checks whether a booking request can be accepted under deterministic booking rules.
+This is the code-based implementation of the Room A-101 availability feature.
 
-## Requirements
+## Structure
 
-- Python 3
-- No third-party dependencies
+- validation.py - validates feature inputs
+- logic.py - applies deterministic booking rules
+- output.py - creates user-facing output
+- demo.py - command-line demonstration
+- test_sis06_feature.py - SIS 06 T1-T8 tests
+- test_booking.py - baseline regression tests
 
-## Files
+## Run
 
-- booking.py - booking validation and availability logic
-- test_booking.py - unit tests
-- original/booking_v1.py - earlier reference version
-- AGENTS.md - instructions for coding agents
+python demo.py 690 750 540 false
 
-## Run the tests
+## Run all tests
 
-Command: python -m unittest -v
+python -m unittest -v
+
+## Run SIS 06 feature tests only
+
+python -m unittest -v test_sis06_feature
 
 ## Syntax check
 
-Command: python -m py_compile booking.py test_booking.py
+python -m py_compile validation.py logic.py output.py demo.py test_sis06_feature.py
 
-## Run the module
-
-Command: python booking.py
-
-No third-party package installation is required because the project uses only the Python standard library.
-
-## Continuous integration
-
-The repository workflow `.github/workflows/sis-05.yml` runs the unit tests and syntax check for SIS 05.
+No third-party Python dependencies are required.
