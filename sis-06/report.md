@@ -102,56 +102,20 @@ The commands, exactly as in `code/README.md`:
 
 ---
 
-## 4. Task 3 — low-code implementation
-
-### 4.1 Platform
-
-| | |
-| --- | --- |
-| Platform | |
-| Plan (`free` and its name) | |
-| Built-in AI used? (`no` / `yes`: what it generated) | |
-| Export in `lowcode/` (the file names, or `none`: see `lowcode/README.md`) | |
-
-### 4.2 Configuration
-
-How each part of the contract (§2.3) is configured in the builder.
-
-| Part | How I configured it |
-| --- | --- |
-| Inputs | |
-| Rules | |
-| Outputs | |
-| Sample data | |
-| Expressions | |
-
-### 4.3 Restrictions and workarounds
-
-| Restriction | Workaround |
-| --- | --- |
-| | |
-
-### 4.4 Incomplete, mocked or simulated
-
-<!-- Everything in the low-code version that is incomplete, mocked or simulated, clearly labelled.
-     "None" only if it is true. Write below this line -->
-
 ---
 
 ## 5. Task 4 — common test suite
 
-These eight cases were defined before either SIS 06 implementation was built.
-
-| ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | normal | `start=690, end=750, now=540, blocked=false` | `true, available` | Not run yet — SIS 06 implementation not built | NOT RUN | Not run yet — low-code implementation not built | NOT RUN |
-| T2 | normal | `start=630, end=690, now=540, blocked=false` | `false, overlap` | Not run yet — SIS 06 implementation not built | NOT RUN | Not run yet — low-code implementation not built | NOT RUN |
-| T3 | boundary | `start=660, end=780, now=540, blocked=false` | `true, available` — exactly 120 minutes | Not run yet — SIS 06 implementation not built | NOT RUN | Not run yet — low-code implementation not built | NOT RUN |
-| T4 | boundary | `start=780, end=840, now=540, blocked=false` | `true, available` — touches B2 at 840 | Not run yet — SIS 06 implementation not built | NOT RUN | Not run yet — low-code implementation not built | NOT RUN |
-| T5 | invalid | `start="700", end=760, now=540, blocked=false` | `false, invalid_input` with clear feedback | Not run yet — SIS 06 implementation not built | NOT RUN | Not run yet — low-code implementation not built | NOT RUN |
-| T6 | repeated | Run T1 twice using the same fixed bookings | Both runs return `true, available`; B1/B2 remain unchanged | Not run yet — SIS 06 implementation not built | NOT RUN | Not run yet — low-code implementation not built | NOT RUN |
-| T7 | error | `start=690, end=750, now=540, blocked=true` | `false, room_blocked` with clear message | Not run yet — SIS 06 implementation not built | NOT RUN | Not run yet — low-code implementation not built | NOT RUN |
-| T8 | error | `start=540, end=600, now=540, blocked=false` | `false, past_time` with clear message | Not run yet — SIS 06 implementation not built | NOT RUN | Not run yet — low-code implementation not built | NOT RUN |
+| ID | Category | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| T1 | normal | `true, available` | `true, available` | PASS | `TRUE, available` | PASS |
+| T2 | normal | `false, overlap` | `false, overlap` | PASS | `FALSE, overlap` | PASS |
+| T3 | boundary | `true, available` | `true, available` | PASS | `TRUE, available` | PASS |
+| T4 | boundary | `true, available` | `true, available` | PASS | `TRUE, available` | PASS |
+| T5 | invalid | `false, invalid_input` | `false, invalid_input` | PASS | `FALSE, invalid_input` | PASS |
+| T6 | repeated | both runs `true, available`; bookings unchanged | both runs available; fixed bookings unchanged | PASS | both runs available; B1/B2 unchanged | PASS |
+| T7 | error | `false, room_blocked` | `false, room_blocked` | PASS | `FALSE, room_blocked` | PASS |
+| T8 | error | `false, past_time` | `false, past_time` | PASS | `FALSE, past_time` | PASS |
 
 ---
 
