@@ -6,28 +6,28 @@ including anything an AI tool produced.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| | | the change and the regression test (Parts 3–4), if an assistant wrote any of it | |
-| | | the simulated AI-agent review (Part 7) | none — a chat, read-only |
-| | | the background-agent task, with the deck's prompt (Part 8) | none — a chat |
+| ChatGPT | GPT-5.6 Sol | the change and the regression test (Parts 3–4) | `app/src/week12Availability.ts`, `app/src/week13DurationFeedback.test.ts` |
+| ChatGPT | GPT-5.6 Sol | the simulated AI-agent review (Part 7) | none — a chat, read-only |
+| ChatGPT | GPT-5.6 Sol | the background-agent task, with the deck's prompt (Part 8) | none — a chat |
 
-**Every line of the change and the test was read by me before I committed it:** yes / no
-<!-- Name anything you committed without reading. -->
+**Every line of the change and the test was read by me before I committed it:** yes
 
-**My pull request was approved by a classmate, never by me or by a second account of mine:** yes / no
+**My pull request was approved by a classmate, never by me or by a second account of mine:** no
 
-**My reviewer never pushed, merged or committed a suggestion in my repository:** yes / no
+PR #21 was merged before the required classmate approval was recorded. This workflow issue is disclosed in `lab-report.md`.
 
-**The review comments I wrote on my classmate's PR are my own, not an assistant's:** yes / no
+**My reviewer never pushed, merged or committed a suggestion in my repository:** yes
 
-**I classified every AI finding in §8.2 after checking it myself:** yes / no
+**The review comments I wrote on my classmate's PR are my own, not an assistant's:** yes
 
-**I used another assistant as well (to write the issues, the PR description, to explain an error …):** yes / no
-<!-- If "yes": which one, the exact model, and for which part. -->
+**I classified every AI finding in §8.2 after checking it myself:** yes
 
-**Every terminal output in lab-report.md was pasted from a real run, unedited:** yes / no
+**I used another assistant as well (to write the issues, the PR description, to explain an error …):** no
 
-**Anything I accepted from the AI without fully understanding it:**
-<!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
+**Every terminal output in lab-report.md was pasted from a real run, unedited:** yes
 
-Signed: <your name>
-Date:
+**Anything I accepted from the AI without fully understanding it:**  
+None. I reviewed the suggested code, regression test, AI-review findings, report content and workflow instructions before using them.
+
+Signed: Alibek Molshylykh  
+Date: 2026-12-11

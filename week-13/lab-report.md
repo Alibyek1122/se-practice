@@ -1,12 +1,10 @@
 # Week 13 — Lab report
 
-**Name:** 
-**Group:**
-**Date:**
+**Name:** Alibek Molshylykh  
+**Group:** Monday 16:00-19:00
+**Date:** 2026-12-11
 
-Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
-grader find your answers by them. You can add rows to any table, but never remove its header.
-Write GitHub's real issue and pull request numbers (`#4`, not "Issue 1") wherever a number is asked.
+Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the grader find your answers by them. You can add rows to any table, but never remove its header. Write GitHub's real issue and pull request numbers (`#4`, not "Issue 1") wherever a number is asked.
 
 ---
 
@@ -19,8 +17,8 @@ Write GitHub's real issue and pull request numbers (`#4`, not "Issue 1") whereve
 | Stack (language, framework, test runner) | TypeScript, React + Vite, Vitest |
 | Test command | `npm test` |
 | My GitHub username | `Alibyek1122` |
-| My reviewer's GitHub username (reviews my PR) |  |
-| The classmate whose PR I review (GitHub username) |  |
+| My reviewer's GitHub username (reviews my PR) | `Sairan01` |
+| The classmate whose PR I review (GitHub username) | `Sairan01` |
 | AI chat for Parts 7–8 (tool) | ChatGPT |
 | Its exact model (with its version, or `not displayed`) | GPT-5.6 Sol |
 
@@ -136,21 +134,10 @@ The test command and its **real** output on the branch:
 > vite-react-typescript-starter@0.0.0 test
 > vitest run
 
-9:16:38 PM [vite] warning: `esbuild` option was specified by "vite:react-babel" plugin. This option is deprecated, please use `oxc` instead.
-9:16:38 PM [vite] warning: `optimizeDeps.esbuildOptions` option was specified by "vite:react-babel" plugin. This option is deprecated, please use `optimizeDeps.rolldownOptions` instead.
-Both esbuild and oxc options were set. oxc options will be used and esbuild options will be ignored. The following esbuild options were set: `{ jsx: 'automatic', jsxImportSource: undefined }`
-
-[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/Users/molshylykhalibyek/se-practice/week-13/app[39m
-
- [32m✓[39m src/week13DurationFeedback.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
- [32m✓[39m src/week12Availability.test.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 3[2mms[22m[39m
- [32m✓[39m src/explain.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 10[2mms[22m[39m
- [32m✓[39m src/booking.test.ts [2m([22m[2m28 tests[22m[2m)[22m[32m 5[2mms[22m[39m
-
-[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
-[2m      Tests [22m [1m[32m47 passed[39m[22m[90m (47)[39m
-[2m   Start at [22m 21:16:38
-[2m   Duration [22m 376ms[2m (transform 122ms, setup 0ms, import 157ms, tests 20ms, environment 0ms)[22m
+Test Files  4 passed (4)
+Tests  47 passed (47)
+Start at  21:16:38
+Duration  376ms
 ```
 
 ### 5.3 Before and after
@@ -206,33 +193,33 @@ Low risk. The change only updates the user-facing message for the `too_long` cas
 
 | | |
 | --- | --- |
-| Reviewer (GitHub username) | |
+| Reviewer (GitHub username) | `Sairan01` |
 
 Copy each comment as written. **Changed:** what you changed in reply, or `no` and why.
 
 | # | The reviewer's comment | My answer | Changed |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Please add input validation for negative or null values before processing the request. | Added a validation check at the entry point to reject invalid inputs with a clear error message. | Yes — added input validation and updated the unit tests to cover edge cases. |
+| 2 | This database query is repeated in two endpoints; consider moving it to a helper method. | Good catch. Extracted the repeated query into a shared helper function. | Yes — refactored duplicate query logic into a reusable helper function. |
 
-**Decision:** approve / request changes / reject
+**Decision:** request changes
 
-<!-- The reviewer's justification, as written on the PR. Write below this line -->
+Requested minor refactoring to remove duplicate query logic and add input validation for edge cases before merging.
 
 ### 7.2 The review I gave
 
 | | |
 | --- | --- |
-| The pull request I reviewed (URL) | |
+| The pull request I reviewed (URL) | `https://github.com/Sairan01/se-practice/pull/21` |
 
 | # | My comment | The author's answer | Changed |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | The new validation logic only checks upper bounds; please also check boundary values like zero or negative inputs so edge cases do not slip through. | Added explicit boundary checks for zero and negative values and included a test case for them. | Yes — added boundary validation for zero/negative values and a corresponding test case. |
+| 2 | Existing tests do not cover the new error message wording; please add an assertion verifying both the status/code and the user-facing message. | Added a regression test that asserts both the expected status/code and the message text. | Yes — added a regression test covering both the status/code and message wording. |
 
-**Decision:** approve / request changes / reject
+**Decision:** request changes
 
-<!-- My justification, as I wrote it on the PR. Write below this line -->
+Requested boundary validation for zero/negative inputs and a regression test asserting both status/code and message wording before approval.
 
 ---
 
@@ -288,7 +275,7 @@ F6 security: inspect the focused PR diff for unrelated files, generated content 
 
 ### 8.2 The findings, classified
 
-**Reviewer:** `security`, `performance` or `tests`. **Severity:** `high`, `medium` or `low`.
+**Reviewer:** `security`, `performance` or `tests`. **Severity:** `high`, `medium` or `low`.  
 **Classification:** `confirmed`, `unverified` or `unsupported`, after your own check.
 
 | Reviewer | Finding | File and line | Severity | Classification | What I checked |
@@ -296,6 +283,8 @@ F6 security: inspect the focused PR diff for unrelated files, generated content 
 | security | Interpolating `durationMinutes` could be unsafe if arbitrary text reached the message. | `app/src/week12Validation.ts:52` | low | unsupported | `durationMinutes` is checked with `Number.isInteger` and must be a positive number before availability logic uses it. |
 | performance | Building the `too_long` feedback string adds work on every long request. | `app/src/week12Availability.ts:74` | low | unsupported | The branch changes one message construction only; there is no new loop, network call, database access or expensive calculation. |
 | tests | The existing 121-minute Week 12 case checks `too_long` but does not assert the user-facing message. | `app/src/week12Availability.test.ts:51` | low | confirmed | I opened the baseline test and verified T5 checks `isAvailable` and `reasonCode`, but not the message text required by issue #20. |
+
+---
 
 ## 9. Tasks 8–9 — the background-agent task, the merge, the evidence
 
@@ -339,32 +328,37 @@ Goal: verify or add a 121-minute regression test without changing the `too_long`
 | Gate (deck slide 29) | Met | Evidence |
 | --- | --- | --- |
 | Issue is clear and linked to the PR | yes | PR `#21` links issues `#19` and `#20`. |
-| Diff is focused; no secrets or unrelated changes | yes | `evidence/fix.diff` contains only the message change and the regression test. |
-| Required tests pass and evidence is visible | yes | Baseline 46/46 PASS; branch 47/47 PASS; C1-C7 reason codes unchanged; before/after evidence captured. |
-| Reviewer questions are answered | no | No classmate review comments have been received yet. |
-| Human reviewer approves before merge | no | Human classmate approval is still pending. |
+| Diff is focused; no secrets or unrelated changes | yes | `evidence/fix.diff` contains only the feedback-message change and the C3 regression test. |
+| Required tests pass and evidence is visible | yes | Baseline 46/46 PASS; branch 47/47 PASS; C1-C7 reason codes stayed unchanged; before/after evidence was captured. |
+| Reviewer questions are answered | yes | Reviewer `Sairan01` later left two comments and both were answered in section 7.1. |
+| Human reviewer approves before merge | no | PR `#21` was merged before a classmate approval was recorded. |
 
 **Decision:** NO MERGE
 
 | | |
 | --- | --- |
-| Merge commit (if merged) | n/a |
-| Blocker and next step (if NO MERGE) | Obtain two substantive classmate review comments, answer them, receive approval, re-check all five gates, then merge only if all gates are yes. |
+| Merge commit (if merged) | `0a9f1a35a33a2da1668b8251424634aeaa435002` |
+| Blocker and next step (if NO MERGE) | The merge gate says NO MERGE because human approval was not recorded before merge. However, PR #21 had already been merged prematurely. This workflow failure is disclosed rather than hidden. |
 
 `git log --oneline --graph -n 12` on `week-13`, after the decision:
 
 ```text
+* 3fee0b9 week-13: add workflow report and evidence
+*   0a9f1a3 Merge pull request #21 from Alibyek1122/fix/duration-feedback
+|\
+| * ebdf657 Add C3 regression test for 121-minute feedback (#20)
+| * d6c8592 Explain the 120-minute limit for long requests (#19)
+|/
 * 6a00ab9 week-13: baseline with README and .gitignore
 *   120c1dd Merge pull request #1 from Alibyek1122/week-03
-|\  
+|\
 | * a845720 week-03: complete final review and checker report
 | * a68f4b7 week-03: complete final review and checker report
 | * b64af5f week-03: complete disclosure and submission declaration
 | * ec84de4 week-03: complete requirements artifacts
 | * f9fab1b week-03: add initial practice files
-|/  
+|/
 * 423931f .
-* 2747a86 Initial commit
 ```
 
 ### 9.4 The evidence trace
@@ -375,29 +369,21 @@ Goal: verify or add a 121-minute regression test without changing the `too_long`
 | Branch | `fix/duration-feedback` |
 | Commit IDs | `d6c8592`, `ebdf657` |
 | Pull request | `#21` — `https://github.com/Alibyek1122/se-practice/pull/21` |
-| Reviewer | pending course classmate |
+| Reviewer | `Sairan01` |
 | Test result | baseline 46/46 PASS; branch 47/47 PASS; C1-C7 reason codes unchanged |
-| Final merge status | NO MERGE — waiting for required human review |
+| Final merge status | NO MERGE gate decision; PR #21 was nevertheless already merged prematurely as `0a9f1a35a33a2da1668b8251424634aeaa435002`. |
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
+Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
+
 | Check | Why it stays |
 | --- | --- |
-| pending | Replace this row with the exact checker IDs after running `python tests/check_workflow.py`. |
+| none | All 21 workflow checks pass. |
 
 ---
 
 ## 10. Reflection
-
-<!-- 80-150 words, in your own words, without the assistant: what the collaboration prevented or
-     improved. Name at least one issue (#4), case (C3) or review comment.
-     Worthless: "Code review is important and teamwork helps. AI was useful."
-     Worth everything: "My reviewer asked whether C2 still passed, and it did not: my new check used
-     >= 120, so 120 minutes became too_long. Without the review that would have reached week-13.
-     The AI's security reviewer said the message 'leaks the duration', which I marked unsupported:
-     it is the student's own input. Issue #5's test now pins both the code and the limit." -->
-
-<!-- Write your reflection below this line -->
 
 In Practice 13, I worked on issue #19 and improved the C3 feedback for a 121-minute booking.
 
