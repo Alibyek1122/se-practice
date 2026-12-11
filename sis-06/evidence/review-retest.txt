@@ -1,0 +1,38 @@
+test_between_two_bookings (test_booking.BookingTests.test_between_two_bookings) ... ok
+test_blocked_room_is_rejected (test_booking.BookingTests.test_blocked_room_is_rejected) ... ok
+test_contains_existing_booking (test_booking.BookingTests.test_contains_existing_booking) ... ok
+test_empty_existing (test_booking.BookingTests.test_empty_existing) ... ok
+test_end_after_midnight (test_booking.BookingTests.test_end_after_midnight) ... ok
+test_end_at_midnight (test_booking.BookingTests.test_end_at_midnight) ... ok
+test_exactly_two_hours_is_allowed (test_booking.BookingTests.test_exactly_two_hours_is_allowed) ... ok
+test_existing_remains_unchanged (test_booking.BookingTests.test_existing_remains_unchanged) ... ok
+test_identical_booking (test_booking.BookingTests.test_identical_booking) ... ok
+test_inside_existing_booking (test_booking.BookingTests.test_inside_existing_booking) ... ok
+test_one_minute_booking (test_booking.BookingTests.test_one_minute_booking) ... ok
+test_over_two_hours_is_rejected (test_booking.BookingTests.test_over_two_hours_is_rejected) ... ok
+test_overlap_is_rejected (test_booking.BookingTests.test_overlap_is_rejected) ... ok
+test_overlap_second_booking (test_booking.BookingTests.test_overlap_second_booking) ... ok
+test_reversed_time (test_booking.BookingTests.test_reversed_time) ... ok
+test_start_in_past (test_booking.BookingTests.test_start_in_past) ... ok
+test_start_one_minute_after_now (test_booking.BookingTests.test_start_one_minute_after_now) ... ok
+test_starts_now_is_rejected (test_booking.BookingTests.test_starts_now_is_rejected) ... ok
+test_touching_end_is_allowed (test_booking.BookingTests.test_touching_end_is_allowed) ... ok
+test_touching_existing_start (test_booking.BookingTests.test_touching_existing_start) ... ok
+test_zero_duration (test_booking.BookingTests.test_zero_duration) ... ok
+test_R1_non_integer_input_is_rejected (test_booking.RiskMitigationTests.test_R1_non_integer_input_is_rejected) ... ok
+test_T1_normal_available (test_sis06_feature.SIS06FeatureTests.test_T1_normal_available) ... ok
+test_T2_overlap (test_sis06_feature.SIS06FeatureTests.test_T2_overlap) ... ok
+test_T3_exactly_120_minutes (test_sis06_feature.SIS06FeatureTests.test_T3_exactly_120_minutes) ... ok
+test_T4_touching_B2_is_allowed (test_sis06_feature.SIS06FeatureTests.test_T4_touching_B2_is_allowed) ... ok
+test_T5_invalid_wrong_type (test_sis06_feature.SIS06FeatureTests.test_T5_invalid_wrong_type) ... ok
+test_T6_repeated_does_not_mutate_bookings (test_sis06_feature.SIS06FeatureTests.test_T6_repeated_does_not_mutate_bookings) ... ok
+test_T7_blocked_room (test_sis06_feature.SIS06FeatureTests.test_T7_blocked_room) ... ok
+test_T8_starts_now (test_sis06_feature.SIS06FeatureTests.test_T8_starts_now) ... ok
+test_review_f4_invalid_blocked_type (test_sis06_feature.TestReviewFixes.test_review_f4_invalid_blocked_type) ... ok
+test_review_f4_now_out_of_range (test_sis06_feature.TestReviewFixes.test_review_f4_now_out_of_range) ... ok
+test_review_f7_output_contract (test_sis06_feature.TestReviewFixes.test_review_f7_output_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.000s
+
+OK

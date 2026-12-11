@@ -1,0 +1,33 @@
+diff --git a/sis-05/project/booking.py b/sis-05/project/booking.py
+index ac8d0ce..f542135 100644
+--- a/sis-05/project/booking.py
++++ b/sis-05/project/booking.py
+@@ -1,5 +1,9 @@
+ def can_book(start, end, now, blocked, existing):
+     """Return whether the requested interval can be booked for this room."""
++
++    if not all(type(value) is int for value in (start, end, now)):
++        return False
++
+     if not (0 <= start < end <= 1440):
+         return False
+ 
+diff --git a/sis-05/project/test_booking.py b/sis-05/project/test_booking.py
+index 66de05a..4629c32 100644
+--- a/sis-05/project/test_booking.py
++++ b/sis-05/project/test_booking.py
+@@ -147,5 +147,14 @@ class BookingTests(unittest.TestCase):
+         self.assertEqual(existing, original)
+ 
+ 
++
++class RiskMitigationTests(unittest.TestCase):
++
++    def test_R1_non_integer_input_is_rejected(self):
++        self.assertIs(
++            can_book("700", 760, 600, False, []),
++            False
++        )
++
+ if __name__ == "__main__":
+     unittest.main()

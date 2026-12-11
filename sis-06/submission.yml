@@ -1,0 +1,63 @@
+                                      # sis-06/submission.yml — your declaration for this SIS.
+#
+# Facts only. Every explanation goes in report.md; nothing here repeats prose.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+assignment: "sis-06"
+
+student:
+  name: "Alibyek Molshylykh"
+  student_id: "24B030054"
+  group: "Monday 16:00 - 19:00"
+  github: "Alibyek1122"
+
+assistant:
+  tool: "ChatGPT"
+  model: "GPT-5.6 Sol"
+
+app:
+  name: "Booking Availability Checker"
+  language: "python"
+  lowcode_platform: "Google Sheets"
+  starting_version: "b93d180"
+
+counts:
+  test_cases: 8
+  code_pass: 8
+  lowcode_pass: 8
+  findings: 7
+  findings_confirmed: 2
+  fixes: 2
+  exchanges: 2
+
+decision:
+  selected: "code-based"
+  release: "ready-with-conditions"
+
+checker:
+  pass: 22
+  fail: 0
+  error: 0
+  commit: "d86f12c"
+  known_fails: []
+
+review_findings:
+  - "finding 4: code/test_sis06_feature.py lacked direct coverage for invalid blocked type and out-of-range now - confirmed and fixed with regression tests"
+  - "finding 7: code/output.py output contract was not directly asserted by SIS06 tests - confirmed and fixed with a regression test"
+  - "finding 5: invalid boolean input crash concern was unsupported because the DAST run returned invalid_input without an unhandled exception"
+
+honesty:
+  tests_written_first: yes
+  review_was_read_only: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes

@@ -1,0 +1,26 @@
+=== SAST / syntax ===
+py_compile exit=0
+
+=== DAST invalid start ===
+Room A-101
+Fixed bookings: ((600, 660), (840, 900))
+isAvailable=false
+reasonCode=invalid_input
+message=Start, end and now must be integer minutes.
+
+=== DAST invalid boolean ===
+Room A-101
+Fixed bookings: ((600, 660), (840, 900))
+isAvailable=false
+reasonCode=invalid_input
+message=Blocked must be true or false.
+
+=== DAST invalid now ===
+Room A-101
+Fixed bookings: ((600, 660), (840, 900))
+isAvailable=false
+reasonCode=invalid_input
+message=Current time must be between 0 and 1440.
+
+=== Secrets scan ===
+sis-06/code/AGENTS.md:46:- Never commit secrets, passwords, API keys, tokens, .env files, or personal data.
