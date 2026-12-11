@@ -1,3 +1,6 @@
+from logic import evaluate_availability
+from output import render_decision
+
 import unittest
 
 from logic import FIXED_BOOKINGS, evaluate_availability
@@ -52,3 +55,27 @@ class SIS06FeatureTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# SIS06_REVIEW_FIX_TESTS
+class TestReviewFixes(unittest.TestCase):
+    # Tests added after the read-only AI review.
+
+    def test_review_f4_invalid_blocked_type(self):
+        decision = evaluate_availability(690, 750, 540, "false")
+        rendered = render_decision(decision)
+        self.assertIn("isAvailable=false", rendered)
+        self.assertIn("reasonCode=invalid_input", rendered)
+
+    def test_review_f4_now_out_of_range(self):
+        decision = evaluate_availability(690, 750, 1441, False)
+        rendered = render_decision(decision)
+        self.assertIn("isAvailable=false", rendered)
+        self.assertIn("reasonCode=invalid_input", rendered)
+
+    def test_review_f7_output_contract(self):
+        decision = evaluate_availability(690, 750, 540, False)
+        rendered = render_decision(decision)
+        self.assertIn("isAvailable=true", rendered)
+        self.assertIn("reasonCode=available", rendered)
+        self.assertIn("message=Room A-101 is available.", rendered)
