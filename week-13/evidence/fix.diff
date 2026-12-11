@@ -1,0 +1,37 @@
+diff --git a/week-13/app/src/week12Availability.ts b/week-13/app/src/week12Availability.ts
+index ee757ce..8d187f5 100644
+--- a/week-13/app/src/week12Availability.ts
++++ b/week-13/app/src/week12Availability.ts
+@@ -74,7 +74,7 @@ export function evaluateWeek12Availability(
+   if (durationMinutes > 120) {
+     return unavailable(
+       'too_long',
+-      'A booking can last at most 120 minutes.'
++      `${durationMinutes} minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less.`
+     );
+   }
+ 
+diff --git a/week-13/app/src/week13DurationFeedback.test.ts b/week-13/app/src/week13DurationFeedback.test.ts
+new file mode 100644
+index 0000000..d724af1
+--- /dev/null
++++ b/week-13/app/src/week13DurationFeedback.test.ts
+@@ -0,0 +1,18 @@
++import { describe, expect, test } from 'vitest';
++import { evaluateWeek12Availability } from './week12Availability';
++
++describe('Week 13 duration feedback regression', () => {
++  test('C3: 121 minutes is too_long and says the limit', () => {
++    const result = evaluateWeek12Availability({
++      start: '11:30',
++      durationMinutes: 121,
++      roomBlocked: false,
++      now: '09:00',
++    });
++
++    expect(result.reasonCode).toBe('too_long');
++    expect(result.message).toContain('120');
++    expect(result.message).toContain('121');
++    expect(result.message.toLowerCase()).toMatch(/choose|reduce|split|less/);
++  });
++});

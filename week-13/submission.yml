@@ -1,0 +1,59 @@
+# week-13/submission.yml — your declaration for this lab.
+#
+# Facts only. Every explanation goes in lab-report.md; nothing here repeats prose.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+week: "13"
+
+student:
+  name: Alibek Molshylykh
+  student_id: 24B030054
+  github: Alibyek1122
+
+assistant:
+  tool: ChatGPT
+  model: GPT-5.6 Sol
+
+project:
+  starting_point: week-12
+  baseline_commit: 6a00ab9
+  language: ts
+
+workflow:
+  issues: [19, 20]
+  pull_request: 21
+  reviewer: Sairan01
+  reviewed_pr: https://github.com/Sairan01/se-practice/pull/21
+  decision: no-merge
+
+counts:
+  cases_pass: 7
+  findings: 3
+  findings_confirmed: 1
+
+checker:
+  pass: 21
+  fail: 0
+  error: 0
+  commit: 3fee0b9
+  known_fails: []
+
+review_findings:
+  - "C3: the 121-minute request kept reason code too_long, while the feedback was improved to name both 121 and the 120-minute limit."
+  - "Issue #20: the regression test failed on the baseline and passed after the feedback-message change."
+  - "Merge gate: PR #21 was merged before the human-approval gate was satisfied, so L11 is reported instead of hidden."
+
+honesty:
+  not_self_approved: yes
+  reviewer_never_pushed: yes
+  booking_decisions_unchanged: yes
+  merged_only_through_gate: no
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
