@@ -13,14 +13,14 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Application (name, and what it does in one line) | |
-| The feature (one line) | |
-| Starting version (`new`, or the commit hash of the unchanged starting version) | |
-| Code-based stack (language, framework) | |
-| Low-code platform and plan | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Environment (OS, browser, editor, runtime versions) | |
+| Application (name, and what it does in one line) | Booking Availability Checker — checks whether a fictional room can accept a requested booking. |
+| The feature (one line) | Check availability for Room A-101 using start/end minutes, current time, blocked status and two fixed bookings. |
+| Starting version (`new`, or the commit hash of the unchanged starting version) | `b93d180` |
+| Code-based stack (language, framework) | Python 3, standard library, `unittest` |
+| Low-code platform and plan | Google Sheets — free Google account |
+| Assistant (tool) | ChatGPT |
+| Exact model (with its version, or `not displayed`) | GPT-5.6 Sol |
+| Environment (OS, browser, editor, runtime versions) | macOS, Google Chrome, VS Code, Python 3.14.6 |
 
 ---
 
@@ -28,39 +28,42 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 ### 2.1 User, problem, feature and scope
 
-<!-- 150-250 words: who uses it, what problem it solves, what the feature does, what is in scope
-     and what is out of scope. Write below this line -->
+The user is a student or staff member who wants to know whether a fictional room can accept a requested booking before attempting to reserve it. The problem is that a request can be invalid, start in the past, last too long, conflict with another booking, or target a blocked room. The feature provides one deterministic availability decision using the same rules in both the Python and Google Sheets implementations.
+
+For this SIS, the feature uses Room A-101 with two fixed fictional bookings: B1 from minute 600 to 660 (10:00–11:00) and B2 from minute 840 to 900 (14:00–15:00). The user supplies the requested start minute, end minute, current-time minute and blocked-room status. The implementation returns whether the room is available, a reason code and a readable message.
+
+In scope are same-day minute values from 0 to 1440, a maximum duration of 120 minutes, future-time checking, room blocking, overlap detection, invalid input feedback and repeated deterministic evaluation. Out of scope are authentication, real student data, payments, databases, multi-day bookings, time zones, notifications and production deployment. Both implementations must use identical inputs, outputs, fixed data and decision rules.
 
 ### 2.2 Acceptance criteria
 
-Four to six, AC1–AC6. **Kind:** `normal`, `invalid input` or `failure`. At least one `invalid input`
-and one `failure`.
-
 | ID | Observable criterion | Kind | How I check it |
 | --- | --- | --- | --- |
-| AC1 | | | |
-| AC2 | | | |
-| AC3 | | | |
-| AC4 | | | |
+| AC1 | A valid future request that does not overlap B1 or B2 returns `available`. | normal | Run T1 and compare `isAvailable`, `reasonCode` and message with the expected result. |
+| AC2 | A request that overlaps either fixed booking returns `overlap` and is unavailable. | failure | Run T2 against B1 and verify the overlap result. |
+| AC3 | A booking lasting exactly 120 minutes is allowed when all other rules pass, while a request longer than 120 minutes is rejected. | normal | Run the boundary cases T3 and T5. |
+| AC4 | Touching an existing booking endpoint is not overlap; a request ending exactly when B2 starts may be available. | normal | Run T4 and verify the request ending at minute 840 is available. |
+| AC5 | Wrong-type, non-integer, reversed or out-of-range time input returns `invalid_input` instead of raising an exception. | invalid input | Run T5 and inspect the returned reason and message. |
+| AC6 | A blocked room or a request at/past `now` returns a clear unavailable result, and repeated checks do not mutate the fixed bookings. | failure | Run T6–T8 and compare the fixed bookings before and after. |
 
 ### 2.3 Feature contract
 
 | Part | Specification |
 | --- | --- |
-| Inputs (types, allowed ranges) | |
-| Outputs | |
-| Rules | |
-| Error feedback | |
+| Inputs (types, allowed ranges) | `start`: integer minute 0–1439; `end`: integer minute 1–1440; `now`: integer minute 0–1440; `blocked`: boolean. Fixed bookings are B1 `(600,660)` and B2 `(840,900)`. |
+| Outputs | `isAvailable`: boolean; `reasonCode`: `available`, `invalid_input`, `past_time`, `too_long`, `room_blocked`, or `overlap`; `message`: readable explanation. |
+| Rules | Validate input first. Require `0 <= start < end <= 1440`. Require `start > now`. Duration `end-start` must be at most 120. A blocked room is unavailable. Overlap exists when `start < booked_end` and `end > booked_start`. Fixed bookings are never modified. |
+| Error feedback | Invalid input returns `isAvailable=false`, `reasonCode=invalid_input` and an explanatory message rather than raising an exception. Other failures return their specific reason code and message. |
 
 Example data, at least three rows:
 
 | # | Input | Expected result |
 | --- | --- | --- |
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | `start=690, end=750, now=540, blocked=false` | `true, available` |
+| 2 | `start=630, end=690, now=540, blocked=false` | `false, overlap` |
+| 3 | `start="700", end=760, now=540, blocked=false` | `false, invalid_input` |
 
 ---
+
 
 ## 3. Task 2 — code-based implementation
 
@@ -137,20 +140,18 @@ How each part of the contract (§2.3) is configured in the builder.
 
 ## 5. Task 4 — common test suite
 
-At least eight cases, T1–T8, written **before** either version was built. **Category:** `normal`,
-`boundary`, `invalid`, `repeated`, `error`, every one at least once. **Verdict:** `PASS`, `FAIL`,
-`SIMULATED` or `NOT RUN`. A simulated result is never `PASS`.
+These eight cases were defined before either SIS 06 implementation was built.
 
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | | |
-| T2 | | | | | | | |
-| T3 | | | | | | | |
-| T4 | | | | | | | |
-| T5 | | | | | | | |
-| T6 | | | | | | | |
-| T7 | | | | | | | |
-| T8 | | | | | | | |
+| T1 | normal | `start=690, end=750, now=540, blocked=false` | `true, available` | Not run yet — SIS 06 implementation not built | NOT RUN | Not run yet — low-code implementation not built | NOT RUN |
+| T2 | normal | `start=630, end=690, now=540, blocked=false` | `false, overlap` | Not run yet — SIS 06 implementation not built | NOT RUN | Not run yet — low-code implementation not built | NOT RUN |
+| T3 | boundary | `start=660, end=780, now=540, blocked=false` | `true, available` — exactly 120 minutes | Not run yet — SIS 06 implementation not built | NOT RUN | Not run yet — low-code implementation not built | NOT RUN |
+| T4 | boundary | `start=780, end=840, now=540, blocked=false` | `true, available` — touches B2 at 840 | Not run yet — SIS 06 implementation not built | NOT RUN | Not run yet — low-code implementation not built | NOT RUN |
+| T5 | invalid | `start="700", end=760, now=540, blocked=false` | `false, invalid_input` with clear feedback | Not run yet — SIS 06 implementation not built | NOT RUN | Not run yet — low-code implementation not built | NOT RUN |
+| T6 | repeated | Run T1 twice using the same fixed bookings | Both runs return `true, available`; B1/B2 remain unchanged | Not run yet — SIS 06 implementation not built | NOT RUN | Not run yet — low-code implementation not built | NOT RUN |
+| T7 | error | `start=690, end=750, now=540, blocked=true` | `false, room_blocked` with clear message | Not run yet — SIS 06 implementation not built | NOT RUN | Not run yet — low-code implementation not built | NOT RUN |
+| T8 | error | `start=540, end=600, now=540, blocked=false` | `false, past_time` with clear message | Not run yet — SIS 06 implementation not built | NOT RUN | Not run yet — low-code implementation not built | NOT RUN |
 
 ---
 
